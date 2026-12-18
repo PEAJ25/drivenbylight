@@ -3123,12 +3123,13 @@ html {
 }
 
 /* =========================================================
-   TABLET (415px – 1366px): VIDEO- EN PHOTO SERVICES-CARROUSELS
+   TABLET EN LAPTOP (415px – 1919px): VIDEO- EN PHOTO SERVICES-CARROUSELS
+   (pas vanaf 1920px is er genoeg ruimte voor pijlen en paginering naast elkaar)
    Pijlen op dezelfde hoogte als in de projecten-carrousel
    (160px boven de onderkant), de paginering er netjes onder,
    links uitgelijnd met de pijlen.
    ========================================================= */
-@media (min-width: 415px) and (max-width: 1366px) {
+@media (min-width: 415px) and (max-width: 1919px) {
     .photo-services .photo-carousel-controls,
     .photo-service-section .photo-carousel-controls {
         bottom: 160px !important;
@@ -3154,5 +3155,29 @@ html {
     .photo-services .photo-carousel-progress,
     .photo-service-section .photo-carousel-progress {
         left: 80px !important;
+    }
+}
+
+/* =========================================================
+   GEEN WITTE BALK ONDER DE FOOTER
+   Bij doorscrollen voorbij de onderkant (telefoon/tablet) toont de
+   browser de achtergrond van de pagina: maak die gelijk aan de footer.
+   ========================================================= */
+html {
+    background-color: #FAF9F7;
+}
+
+/* =========================================================
+   MOBIEL MENU: 24px ruimte links en rechts van de tekst
+   in de ingedrukte/actieve staat (knop past zich aan de tekst aan)
+   ========================================================= */
+@media (max-width: 768px) {
+    .nav-menu a,
+    .nav-menu a:hover,
+    .nav-menu a:active,
+    .nav-menu a.active {
+        width: auto !important;
+        padding: 0 24px !important;
+        -webkit-tap-highlight-color: transparent;
     }
 }

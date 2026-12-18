@@ -148,8 +148,8 @@ if (projectCarouselTrack && projectProgressFill) {
 // Video services- en photo services-carrousels
 // - Stoppen bij 1 en 6 (geen rondgang); pijlen gaan daar uit.
 // - De balk toont de positie (1/6 ... 6/6) en schuift vloeiend mee.
-// - Automatisch doorschuiven elke 15 seconden, tot en met dia 6.
-function setupFotoCarrousel(rootSelector, mobileBreakpoint, autoStart) {
+// - Schuiven nooit automatisch door: alleen via de pijlen.
+function setupFotoCarrousel(rootSelector, mobileBreakpoint) {
     const root = document.querySelector(rootSelector);
     if (!root) return;
 
@@ -160,10 +160,7 @@ function setupFotoCarrousel(rootSelector, mobileBreakpoint, autoStart) {
     const prevBtn = root.querySelector('.photo-carousel-btn.prev');
     const nextBtn = root.querySelector('.photo-carousel-btn.next');
     const total = 6;
-    const autoDelay = 15000;
     let current = 0;
-    let autoTimer = null;
-    let autoActive = autoStart;
 
     function render() {
         slides.forEach((slide, index) => slide.classList.toggle('active', index === current));
@@ -178,33 +175,14 @@ function setupFotoCarrousel(rootSelector, mobileBreakpoint, autoStart) {
         if (nextBtn) nextBtn.disabled = current === total - 1;
     }
 
-    function planAuto() {
-        clearTimeout(autoTimer);
-        if (!autoActive || current >= total - 1) return;
-        autoTimer = setTimeout(() => {
-            current++;
-            render();
-            planAuto();
-        }, autoDelay);
-    }
-
-    function goTo(index) {
-        current = Math.max(0, Math.min(total - 1, index));
-        render();
-        autoActive = true; // na een klik loopt de carrousel automatisch verder
-        planAuto();
-    }
-
-    if (prevBtn) prevBtn.addEventListener('click', () => { if (current > 0) goTo(current - 1); });
-    if (nextBtn) nextBtn.addEventListener('click', () => { if (current < total - 1) goTo(current + 1); });
+    if (prevBtn) prevBtn.addEventListener('click', () => { if (current > 0) { current--; render(); } });
+    if (nextBtn) nextBtn.addEventListener('click', () => { if (current < total - 1) { current++; render(); } });
 
     render();
-    planAuto();
 }
 
-// Video services start meteen; photo services pas na een klik (zo werkte de site altijd)
-setupFotoCarrousel('.photo-services', 414, true);
-setupFotoCarrousel('.photo-service-section', 768, false);
+setupFotoCarrousel('.photo-services', 414);
+setupFotoCarrousel('.photo-service-section', 768);
 
 // Handle persistent active state for nav-menu links
 document.addEventListener('DOMContentLoaded', function() {
