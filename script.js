@@ -145,191 +145,66 @@ if (projectCarouselTrack && projectProgressFill) {
     updateProjectCarousel();
 }
 
-// Photo Services Carousel functionality (video service section)
-const photoServicesBtns = document.querySelectorAll('.photo-services .photo-carousel-btn');
-const photoServicesPaginationNumbers = document.querySelectorAll('.photo-services .photo-page-number');
-const photoServicesProgressFill = document.querySelector('.photo-services .photo-progress-fill');
-const photoServicesCarouselTrack = document.querySelector('.photo-services .photo-carousel-track');
-let currentPhotoServicesSlide = 0;
-const totalPhotoServicesSlides = 6;
-let photoServicesAutoProgressInterval;
-let photoServicesProgressInterval;
-let photoServicesCurrentProgress = 0;
-const photoServicesProgressDuration = 15000; // 15 seconds per slide
-const photoServicesProgressStep = 100 / (photoServicesProgressDuration / 50); // Update every 50ms
+// Video services- en photo services-carrousels
+// - Stoppen bij 1 en 6 (geen rondgang); pijlen gaan daar uit.
+// - De balk toont de positie (1/6 ... 6/6) en schuift vloeiend mee.
+// - Automatisch doorschuiven elke 15 seconden, tot en met dia 6.
+function setupFotoCarrousel(rootSelector, mobileBreakpoint, autoStart) {
+    const root = document.querySelector(rootSelector);
+    if (!root) return;
 
-function startPhotoServicesAutoProgress() {
-    // Reset progress
-    photoServicesCurrentProgress = 0;
-    photoServicesProgressFill.style.width = '0%';
+    const track = root.querySelector('.photo-carousel-track');
+    const fill = root.querySelector('.photo-progress-fill');
+    const slides = root.querySelectorAll('.photo-carousel-slide');
+    const currentNumber = root.querySelector('.photo-page-number');
+    const prevBtn = root.querySelector('.photo-carousel-btn.prev');
+    const nextBtn = root.querySelector('.photo-carousel-btn.next');
+    const total = 6;
+    const autoDelay = 15000;
+    let current = 0;
+    let autoTimer = null;
+    let autoActive = autoStart;
 
-    // Clear any existing intervals
-    clearInterval(photoServicesAutoProgressInterval);
-    clearInterval(photoServicesProgressInterval);
+    function render() {
+        slides.forEach((slide, index) => slide.classList.toggle('active', index === current));
 
-    // Start progress bar animation
-    photoServicesProgressInterval = setInterval(() => {
-        photoServicesCurrentProgress += photoServicesProgressStep;
-        if (photoServicesCurrentProgress >= 100) {
-            photoServicesCurrentProgress = 100;
-            photoServicesProgressFill.style.width = '100%';
+        const slideWidth = window.innerWidth <= mobileBreakpoint ? 100 : 50;
+        track.style.transition = 'transform 0.6s cubic-bezier(0.65, 0, 0.35, 1)';
+        track.style.transform = `translateX(-${current * slideWidth}vw)`;
 
-            // Move to next slide
-            setTimeout(() => {
-                currentPhotoServicesSlide++;
-                if (currentPhotoServicesSlide >= totalPhotoServicesSlides) currentPhotoServicesSlide = 0;
-                updatePhotoServicesCarousel();
-                startPhotoServicesAutoProgress(); // Restart progress for next slide
-            }, 200);
-        } else {
-            photoServicesProgressFill.style.width = `${photoServicesCurrentProgress}%`;
-        }
-    }, 50);
+        if (fill) fill.style.width = `${((current + 1) / total) * 100}%`;
+        if (currentNumber) currentNumber.textContent = current + 1;
+        if (prevBtn) prevBtn.disabled = current === 0;
+        if (nextBtn) nextBtn.disabled = current === total - 1;
+    }
+
+    function planAuto() {
+        clearTimeout(autoTimer);
+        if (!autoActive || current >= total - 1) return;
+        autoTimer = setTimeout(() => {
+            current++;
+            render();
+            planAuto();
+        }, autoDelay);
+    }
+
+    function goTo(index) {
+        current = Math.max(0, Math.min(total - 1, index));
+        render();
+        autoActive = true; // na een klik loopt de carrousel automatisch verder
+        planAuto();
+    }
+
+    if (prevBtn) prevBtn.addEventListener('click', () => { if (current > 0) goTo(current - 1); });
+    if (nextBtn) nextBtn.addEventListener('click', () => { if (current < total - 1) goTo(current + 1); });
+
+    render();
+    planAuto();
 }
 
-function resetPhotoServicesAutoProgress() {
-    clearInterval(photoServicesAutoProgressInterval);
-    clearInterval(photoServicesProgressInterval);
-    startPhotoServicesAutoProgress();
-}
-
-function updatePhotoServicesCarousel() {
-    // Update active slide
-    const photoServicesSlides = document.querySelectorAll('.photo-services .photo-carousel-slide');
-    photoServicesSlides.forEach((slide, index) => {
-        slide.classList.toggle('active', index === currentPhotoServicesSlide);
-    });
-
-    // Update slide position with ease - use 100vw for mobile
-    const isMobile = window.innerWidth <= 414;
-    const slideWidth = isMobile ? 100 : 50;
-    photoServicesCarouselTrack.style.transition = 'transform 0.6s ease';
-    photoServicesCarouselTrack.style.transform = `translateX(-${currentPhotoServicesSlide * slideWidth}vw)`;
-
-    // Update progress bar
-    const progressPercentage = ((currentPhotoServicesSlide + 1) / totalPhotoServicesSlides) * 100;
-    photoServicesProgressFill.style.width = `${progressPercentage}%`;
-
-    // Update pagination numbers
-    photoServicesPaginationNumbers[0].textContent = currentPhotoServicesSlide + 1;
-    photoServicesPaginationNumbers[2].textContent = totalPhotoServicesSlides;
-
-    // Update current page indicator
-    photoServicesPaginationNumbers.forEach(num => num.classList.remove('current'));
-    photoServicesPaginationNumbers[1].classList.add('current');
-}
-
-photoServicesBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-        if (btn.classList.contains('next')) {
-            currentPhotoServicesSlide++;
-        } else {
-            currentPhotoServicesSlide--;
-        }
-
-        // Wrap around
-        if (currentPhotoServicesSlide < 0) currentPhotoServicesSlide = totalPhotoServicesSlides - 1;
-        if (currentPhotoServicesSlide >= totalPhotoServicesSlides) currentPhotoServicesSlide = 0;
-
-        updatePhotoServicesCarousel();
-        resetPhotoServicesAutoProgress(); // Restart auto progress after user interaction
-    });
-});
-
-// Photo Service Section Carousel functionality
-const photoServiceSectionBtns = document.querySelectorAll('.photo-service-section .photo-carousel-btn');
-const photoServiceSectionPaginationNumbers = document.querySelectorAll('.photo-service-section .photo-page-number');
-const photoServiceSectionProgressFill = document.querySelector('.photo-service-section .photo-progress-fill');
-const photoServiceSectionCarouselTrack = document.querySelector('.photo-service-section .photo-carousel-track');
-let currentPhotoServiceSectionSlide = 0;
-const totalPhotoServiceSectionSlides = 6;
-let photoServiceSectionAutoProgressInterval;
-let photoServiceSectionProgressInterval;
-let photoServiceSectionCurrentProgress = 0;
-const photoServiceSectionProgressDuration = 15000; // 15 seconds per slide
-const photoServiceSectionProgressStep = 100 / (photoServiceSectionProgressDuration / 50); // Update every 50ms
-
-function startPhotoServiceSectionAutoProgress() {
-    // Reset progress
-    photoServiceSectionCurrentProgress = 0;
-    photoServiceSectionProgressFill.style.width = '0%';
-
-    // Clear any existing intervals
-    clearInterval(photoServiceSectionAutoProgressInterval);
-    clearInterval(photoServiceSectionProgressInterval);
-
-    // Start progress bar animation
-    photoServiceSectionProgressInterval = setInterval(() => {
-        photoServiceSectionCurrentProgress += photoServiceSectionProgressStep;
-        if (photoServiceSectionCurrentProgress >= 100) {
-            photoServiceSectionCurrentProgress = 100;
-            photoServiceSectionProgressFill.style.width = '100%';
-
-            // Move to next slide
-            setTimeout(() => {
-                currentPhotoServiceSectionSlide++;
-                if (currentPhotoServiceSectionSlide >= totalPhotoServiceSectionSlides) currentPhotoServiceSectionSlide = 0;
-                updatePhotoServiceSectionCarousel();
-                startPhotoServiceSectionAutoProgress(); // Restart progress for next slide
-            }, 200);
-        } else {
-            photoServiceSectionProgressFill.style.width = `${photoServiceSectionCurrentProgress}%`;
-        }
-    }, 50);
-}
-
-function resetPhotoServiceSectionAutoProgress() {
-    clearInterval(photoServiceSectionAutoProgressInterval);
-    clearInterval(photoServiceSectionProgressInterval);
-    startPhotoServiceSectionAutoProgress();
-}
-
-function updatePhotoServiceSectionCarousel() {
-    // Update active slide
-    const photoServiceSectionSlides = document.querySelectorAll('.photo-service-section .photo-carousel-slide');
-    photoServiceSectionSlides.forEach((slide, index) => {
-        slide.classList.toggle('active', index === currentPhotoServiceSectionSlide);
-    });
-
-    // Update slide position with ease - use 100vw for mobile to show 1 slide at a time
-    const isMobile = window.innerWidth <= 768;
-    const slideWidth = isMobile ? 100 : 50;
-    photoServiceSectionCarouselTrack.style.transition = 'transform 0.6s ease';
-    photoServiceSectionCarouselTrack.style.transform = `translateX(-${currentPhotoServiceSectionSlide * slideWidth}vw)`;
-
-    // Update progress bar
-    const progressPercentage = ((currentPhotoServiceSectionSlide + 1) / totalPhotoServiceSectionSlides) * 100;
-    photoServiceSectionProgressFill.style.width = `${progressPercentage}%`;
-
-    // Update pagination numbers
-    photoServiceSectionPaginationNumbers[0].textContent = currentPhotoServiceSectionSlide + 1;
-    photoServiceSectionPaginationNumbers[2].textContent = totalPhotoServiceSectionSlides;
-
-    // Update current page indicator
-    photoServiceSectionPaginationNumbers.forEach(num => num.classList.remove('current'));
-    photoServiceSectionPaginationNumbers[1].classList.add('current');
-}
-
-photoServiceSectionBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-        if (btn.classList.contains('next')) {
-            currentPhotoServiceSectionSlide++;
-        } else {
-            currentPhotoServiceSectionSlide--;
-        }
-
-        // Wrap around
-        if (currentPhotoServiceSectionSlide < 0) currentPhotoServiceSectionSlide = totalPhotoServiceSectionSlides - 1;
-        if (currentPhotoServiceSectionSlide >= totalPhotoServiceSectionSlides) currentPhotoServiceSectionSlide = 0;
-
-        updatePhotoServiceSectionCarousel();
-        resetPhotoServiceSectionAutoProgress(); // Restart auto progress after user interaction
-    });
-});
-
-// Start de video services-carrousel. De projecten- en photo services-carrousels
-// starten pas na een klik op een pijl (zo werkte de site altijd).
-startPhotoServicesAutoProgress();
+// Video services start meteen; photo services pas na een klik (zo werkte de site altijd)
+setupFotoCarrousel('.photo-services', 414, true);
+setupFotoCarrousel('.photo-service-section', 768, false);
 
 // Handle persistent active state for nav-menu links
 document.addEventListener('DOMContentLoaded', function() {

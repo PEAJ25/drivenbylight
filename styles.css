@@ -3048,3 +3048,76 @@ html {
     transition: width 0.6s cubic-bezier(0.65, 0, 0.35, 1) !important;
     will-change: width;
 }
+
+/* =========================================================
+   CHEVRON-KNOPPEN: snelle, subtiele fade bij hover
+   (projecten-carrousel, foto/video-services-carrousels, play-knop)
+   ========================================================= */
+.projecten-carousel .carousel-btn,
+.photo-carousel-btn,
+.video-play-btn {
+    transition: background-color 0.18s ease-out,
+                border-color 0.18s ease-out,
+                opacity 0.18s ease-out !important;
+}
+
+.projecten-carousel .carousel-btn:hover,
+.photo-carousel-btn:hover {
+    transform: none !important;
+}
+
+.photo-carousel-arrow {
+    transition: filter 0.18s ease-out !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .projecten-carousel .carousel-btn,
+    .photo-carousel-btn,
+    .video-play-btn,
+    .photo-carousel-arrow {
+        transition: none !important;
+    }
+}
+
+/* =========================================================
+   FOTO/VIDEO-SERVICES-CARROUSELS: pijlen uit bij 1 en 6, vloeiende balk
+   ========================================================= */
+.photo-carousel-btn:disabled {
+    opacity: 0.3;
+    cursor: default;
+    pointer-events: none;
+}
+
+.photo-progress-fill {
+    transition: width 0.6s cubic-bezier(0.65, 0, 0.35, 1) !important;
+}
+
+/* =========================================================
+   SOCIAL-MEDIA-KNOPPEN: zelfde hover als de contactknoppen
+   (donkerblauwe achtergrond, wit icoon)
+   ========================================================= */
+.social-link {
+    transition: background-color 0.3s ease !important;
+}
+
+.social-link .social-icon {
+    transition: filter 0.3s ease !important;
+}
+
+.social-link:hover,
+.social-link:focus-visible {
+    background-color: var(--color-primary) !important;
+}
+
+.social-link:hover .social-icon,
+.social-link:focus-visible .social-icon,
+.social-link.youtube:hover .social-icon {
+    filter: brightness(0) invert(1) !important;
+}
+
+/* Footerlinks: kleur blijft gelijk bij hover */
+.footer-link:hover,
+.footer-link:focus-visible {
+    opacity: 1 !important;
+    color: var(--color-primary) !important;
+}
