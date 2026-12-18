@@ -2845,3 +2845,59 @@ html, body {
 html {
     scroll-padding-top: calc(var(--menu-boven) + var(--menu-hoogte) + 16px);
 }
+
+/* =========================================================
+   TEKSTBLOKKEN MOBIEL: overal 80px ruimte boven de titel en
+   onder de alinea (projecten, video services, photo services, contact)
+   ========================================================= */
+@media (max-width: 414px) {
+    :root {
+        --tekstblok-ruimte: 80px;
+    }
+
+    /* projecten */
+    .projecten-header {
+        height: auto !important;
+        padding: var(--tekstblok-ruimte) 0 !important;
+    }
+
+    /* video services */
+    .services .service-column.video-services {
+        height: auto !important;
+        min-height: 0 !important;
+        padding-top: var(--tekstblok-ruimte) !important;
+        padding-bottom: var(--tekstblok-ruimte) !important;
+    }
+    .services .service-content {
+        margin: 0 !important;
+        padding-top: 0 !important;
+        padding-bottom: 0 !important;
+    }
+
+    /* photo services */
+    .photo-service-section .text-column {
+        height: auto !important;
+        min-height: 0 !important;
+        padding-top: var(--tekstblok-ruimte) !important;
+        padding-bottom: var(--tekstblok-ruimte) !important;
+    }
+    .photo-service-section .photo-service-content {
+        margin: 0 !important;
+        padding-top: 0 !important;
+        padding-bottom: 0 !important;
+    }
+
+    /* laatste alinea in een blok: geen extra marge eronder */
+    .service-description,
+    .photo-service-description {
+        margin-bottom: 0 !important;
+    }
+
+    /* contact */
+    .contact {
+        padding-top: var(--tekstblok-ruimte) !important;
+    }
+    .contact .contact-header {
+        margin-bottom: var(--tekstblok-ruimte) !important;
+    }
+}
