@@ -201,13 +201,11 @@ document.addEventListener('DOMContentLoaded', function() {
 
 // ============================================================
 // Projectvideo's
-// Mobiel (tot 768px): video's spelen automatisch, zoals altijd.
-// Desktop/tablet: video staat stil met een thumbnail en een
+// Op alle schermen: video staat stil met een thumbnail en een
 // play/pauze-knop in de stijl van de carrouselpijlen.
 // ============================================================
 (function () {
     const projectVideos = document.querySelectorAll('.projecten-carousel .projecten-video');
-    const isDesktop = window.matchMedia('(min-width: 769px)').matches;
 
     const ICON_PLAY = '<svg width="22" height="24" viewBox="0 0 22 24" aria-hidden="true"><path d="M3 1.5v21L21 12z" fill="#fff"/></svg>';
     const ICON_PAUSE = '<svg width="20" height="24" viewBox="0 0 20 24" aria-hidden="true"><rect x="2" y="1" width="5" height="22" rx="1" fill="#fff"/><rect x="13" y="1" width="5" height="22" rx="1" fill="#fff"/></svg>';
@@ -220,11 +218,6 @@ document.addEventListener('DOMContentLoaded', function() {
     function sendCommand(iframe, func) {
         if (!iframe.contentWindow) return;
         iframe.contentWindow.postMessage(JSON.stringify({ event: 'command', func: func, args: [] }), '*');
-    }
-
-    if (!isDesktop) {
-        projectVideos.forEach(iframe => { iframe.src = iframe.dataset.src; });
-        return;
     }
 
     const players = [];
@@ -262,7 +255,7 @@ document.addEventListener('DOMContentLoaded', function() {
             if (!player.loaded) {
                 // eerste keer: video laden en direct afspelen
                 const url = iframe.dataset.src.replace('autoplay=0', 'autoplay=1');
-                iframe.src = url + (url.includes('enablejsapi') ? '' : '&enablejsapi=1');
+                iframe.src = url + (url.includes('enablejsapi') ? '' : '&enablejsapi=1') + (url.includes('playsinline') ? '' : '&playsinline=1');
                 iframe.addEventListener('load', () => box.classList.add('is-loaded'), { once: true });
                 player.loaded = true;
             } else {
@@ -298,4 +291,116 @@ document.addEventListener('DOMContentLoaded', function() {
         new MutationObserver(() => players.forEach(p => p.pause()))
             .observe(track, { attributes: true, attributeFilter: ['style'] });
     }
+})();
+
+// ============================================================
+// Hero-video zonder YouTube-knoppen
+// YouTube toont bij de start van het afspelen een paar seconden
+// zijn eigen knoppen. De video start daarom achter een stilstaand
+// beeld (.hero-poster) dat pas vervaagt na 4 seconden afspelen.
+// De herhaling regelen we zelf (geen YouTube-afspeellijst, dus
+// geen vorige/volgende-knoppen en geen eindscherm).
+// ============================================================
+(function () {
+    const hero = document.querySelector('.hero');
+    const iframe = hero && hero.querySelector('.hero-video');
+    if (!iframe) return;
+
+    let duration = 0;
+    let revealed = false;
+    let restarting = false;
+    let gotInfo = false;
+
+    function send(func, args) {
+        if (!iframe.contentWindow) return;
+        iframe.contentWindow.postMessage(JSON.stringify({ event: 'command', func: func, args: args || [] }), '*');
+    }
+
+    function listen() {
+        if (!iframe.contentWindow) return;
+        iframe.contentWindow.postMessage(JSON.stringify({ event: 'listening', id: 'hero', channel: 'widget' }), '*');
+    }
+
+    // Bij het herhalen toont YouTube opnieuw even zijn knoppen: laat het
+    // stilstaande beeld eerst terugkomen, start dan pas de video opnieuw.
+    function restart() {
+        if (restarting) return;
+        restarting = true;
+        revealed = false;
+        hero.classList.remove('hero--speelt');
+        setTimeout(() => {
+            send('seekTo', [0, true]);
+            send('playVideo');
+        }, 800);
+        setTimeout(() => { restarting = false; }, 2500);
+    }
+
+    iframe.addEventListener('load', () => {
+        // blijf vragen tot de speler antwoordt
+        let tries = 0;
+        const timer = setInterval(() => {
+            if (gotInfo || ++tries > 20) { clearInterval(timer); return; }
+            listen();
+        }, 500);
+        listen();
+    });
+
+    window.addEventListener('message', (e) => {
+        if (e.source !== iframe.contentWindow) return;
+        let data;
+        try { data = typeof e.data === 'string' ? JSON.parse(e.data) : e.data; } catch (err) { return; }
+        const info = data && data.info;
+        if (!info) return;
+        gotInfo = true;
+
+        if (info.duration) duration = info.duration;
+
+        if (typeof info.currentTime === 'number') {
+            if (!revealed && !restarting && info.currentTime >= 4 && (!duration || info.currentTime < duration - 1.2)) {
+                revealed = true;
+                hero.classList.add('hero--speelt');
+            }
+            if (duration && info.currentTime >= duration - 1.2) restart();
+        }
+
+        if (info.playerState === 0) restart(); // afgelopen: opnieuw
+    });
+})();
+
+// ============================================================
+// Menu: link van de sectie waar je nu bent wordt zwaarder
+// ============================================================
+(function () {
+    const links = [...document.querySelectorAll('.nav-menu a[href^="#"]')];
+    const items = links
+        .map(link => ({ link, section: document.querySelector(link.getAttribute('href')) }))
+        .filter(item => item.section);
+    if (!items.length) return;
+
+    const header = document.querySelector('.header');
+
+    function update() {
+        const line = (header ? header.getBoundingClientRect().bottom : 0) + 24;
+        const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+        let current = null;
+
+        if (atBottom) {
+            current = items[items.length - 1];
+        } else {
+            items.forEach(item => {
+                if (item.section.getBoundingClientRect().top <= line) current = item;
+            });
+        }
+
+        items.forEach(item => {
+            const isCurrent = item === current;
+            item.link.classList.toggle('is-huidig', isCurrent);
+            if (isCurrent) item.link.setAttribute('aria-current', 'location');
+            else item.link.removeAttribute('aria-current');
+        });
+    }
+
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
 })();

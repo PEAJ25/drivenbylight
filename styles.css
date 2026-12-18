@@ -2960,9 +2960,9 @@ html {
 }
 
 /* =========================================================
-   PROJECTVIDEO'S: PLAY/PAUZE-KNOP (desktop en tablet)
+   PROJECTVIDEO'S: PLAY/PAUZE-KNOP (alle schermen)
    Thumbnail + knop in de stijl van de carrouselpijlen.
-   De class .video-klik wordt alleen vanaf 769px gezet (script.js).
+   Op alle schermen (script.js zet de class .video-klik).
    ========================================================= */
 .video-klik .projecten-video {
     pointer-events: none; /* geen YouTube-knoppen/hover-balken */
@@ -3271,4 +3271,46 @@ html {
     .photo-carousel-btn:hover .photo-carousel-arrow {
         filter: none !important;
     }
+}
+
+/* =========================================================
+   HERO: stilstaand beeld tot de YouTube-knoppen weg zijn
+   ========================================================= */
+.hero-poster {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+    z-index: 2; /* boven de video (1), onder de overlay (3) */
+    transition: opacity 0.8s ease;
+}
+
+.hero--speelt .hero-poster {
+    opacity: 0;
+}
+
+/* =========================================================
+   FOOTERLINKS: groter klikvlak (minstens 44px hoog)
+   Onzichtbaar vlak rond de link; de tekst en het streepje
+   blijven precies zoals ze zijn.
+   ========================================================= */
+.footer-link::before {
+    content: '';
+    position: absolute;
+    top: -12px;
+    bottom: -12px;
+    left: -6px;
+    right: -6px;
+}
+
+/* =========================================================
+   MENU: actieve sectie in Bold (700), de rest SemiBold (600)
+   ========================================================= */
+.nav-menu a.is-huidig {
+    font-weight: 700 !important;
+}
+.nav-menu a {
+    transition-property: background-color, color, transform, opacity !important;
 }
