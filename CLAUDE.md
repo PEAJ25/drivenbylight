@@ -30,4 +30,3 @@ Portfoliosite van Studio Drivenbylight (video & fotografie), live op https://dri
 
 ## Bekende problemen
 - In `styles.css` zijn twee `@media (max-width: 414px)`-blokken ('PHOTO SERVICES — MOBILE') nooit afgesloten; alles daarna geldt alleen op schermen tot 414px. De accolades staan nu expliciet onderaan het bestand. Echt repareren verandert het uiterlijk op tablet/desktop: alleen in overleg.
-- `script.js` stopt bij `startPhotoColumnAutoProgress()` met een fout (`.photo-column .photo-progress-fill` bestaat niet), waardoor de code daarna (o.a. de actieve navigatielink) niet draait.
