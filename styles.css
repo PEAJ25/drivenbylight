@@ -3181,3 +3181,94 @@ html {
         -webkit-tap-highlight-color: transparent;
     }
 }
+
+/* =========================================================
+   GEEN WITTE BALK BOVENAAN
+   Het menu valt over de hero-video heen in plaats van eigen
+   ruimte in te nemen: de video begint helemaal bovenaan.
+   ========================================================= */
+.header {
+    margin-bottom: calc(-1 * (var(--menu-boven) + var(--menu-hoogte))) !important;
+}
+
+/* =========================================================
+   COOKIEMELDING: zelfde ronde hoeken als het menu (80px)
+   ========================================================= */
+.cookie-notice {
+    border-radius: 80px !important;
+}
+
+/* =========================================================
+   HERO: de ruimte van het menu komt erbij
+   Het menu valt over de video heen; de hero wordt even veel hoger
+   (menu-hoogte + ruimte erboven), zodat de rest van de pagina op
+   dezelfde plek blijft. De video blijft verticaal in het midden.
+   ========================================================= */
+.hero {
+    height: calc(680px + var(--menu-boven) + var(--menu-hoogte)) !important;
+}
+
+.hero-background {
+    height: 100% !important;
+}
+
+@media (max-width: 414px) {
+    .hero {
+        height: calc(414px + var(--menu-boven) + var(--menu-hoogte)) !important;
+    }
+
+}
+
+/* Video vult altijd de hele hero (16:9, nooit zwarte randen). Het beeld staat
+   een half menu lager dan het midden, zodat het menu niet door de hoofden gaat. */
+.hero {
+    --hero-h: calc(680px + var(--menu-boven) + var(--menu-hoogte));
+    --hero-zoom: 1.3;
+    --hero-verschuiving: calc((var(--menu-boven) + var(--menu-hoogte)) / 2);
+}
+@media (max-width: 414px) {
+    .hero {
+        --hero-h: calc(414px + var(--menu-boven) + var(--menu-hoogte));
+        --hero-zoom: 1.1;
+    }
+}
+.hero-video {
+    position: absolute !important;
+    top: calc(50% + var(--hero-verschuiving)) !important;
+    left: 50% !important;
+    /* breed genoeg om ook na het verschuiven de hele hero te vullen */
+    width: max(100%, calc((var(--hero-h) + 2 * var(--hero-verschuiving)) * 16 / 9)) !important;
+    height: auto !important;
+    min-height: 0 !important;
+    aspect-ratio: 16 / 9;
+    transform: translate(-50%, -50%) scale(var(--hero-zoom)) !important;
+    /* achtergrondvideo: niet klikbaar, dus geen YouTube-knoppen (vorige/pauze/volgende) */
+    pointer-events: none !important;
+}
+
+/* =========================================================
+   TOUCHSCREENS (tablet/telefoon): geen blijvende hover-kleur
+   Na een tik blijft :hover op touchscreens "hangen". Uitgeschakelde
+   pijlen zien er daardoor overal hetzelfde uit als op desktop:
+   doorzichtig met witte rand, 30% zichtbaar.
+   ========================================================= */
+.projecten-carousel .carousel-btn:disabled,
+.photo-carousel-btn:disabled {
+    background-color: transparent !important;
+    border-color: #ffffff !important;
+}
+.photo-carousel-btn:disabled .photo-carousel-arrow {
+    filter: none !important;
+}
+
+@media (hover: none) {
+    .projecten-carousel .carousel-btn:hover,
+    .photo-carousel-btn:hover,
+    .video-play-btn:hover {
+        background-color: transparent !important;
+        border-color: #ffffff !important;
+    }
+    .photo-carousel-btn:hover .photo-carousel-arrow {
+        filter: none !important;
+    }
+}
