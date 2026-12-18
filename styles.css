@@ -380,8 +380,11 @@ a:hover::after {
 }
 
 /* Menu-icoon: drie streepjes die morphen naar een kruisje.
-   Openen: eerst schuiven de streepjes naar het midden, daarna draaien ze.
-   Sluiten: eerst terugdraaien, daarna uit elkaar schuiven. */
+   Alleen transform en opacity: die draait de browser op de GPU, dus de
+   animatie blijft vloeiend, ook terwijl het menu-scherm opent.
+   Elk streepje = <span> (schuift omhoog/omlaag) met een ::before (draait),
+   zodat schuiven en draaien los van elkaar getimed kunnen worden.
+   Openen: naar het midden schuiven, dan draaien. Sluiten: andersom. ~0,3 s. */
 .nav-toggle-lines {
     position: relative;
     display: block;
@@ -391,36 +394,52 @@ a:hover::after {
 
 .nav-toggle-lines span {
     position: absolute;
+    top: 8px;
     left: 0;
     width: 100%;
     height: 2px;
+    will-change: transform;
+    transition: transform 0.16s cubic-bezier(0.33, 1, 0.68, 1) 0.12s;
+}
+
+.nav-toggle-lines span::before {
+    content: "";
+    position: absolute;
+    inset: 0;
     border-radius: 2px;
     background-color: var(--color-primary);
+    will-change: transform, opacity;
+    backface-visibility: hidden;
     transition:
-        top 0.22s cubic-bezier(0.4, 0, 0.2, 1) 0.18s,
-        transform 0.22s cubic-bezier(0.4, 0, 0.2, 1) 0s,
-        opacity 0.15s ease 0.18s;
+        transform 0.14s cubic-bezier(0.32, 0, 0.67, 0) 0s,
+        opacity 0.1s linear 0.12s;
 }
 
-.nav-toggle-lines span:nth-child(1) { top: 0; }
-.nav-toggle-lines span:nth-child(2) { top: 8px; }
-.nav-toggle-lines span:nth-child(3) { top: 16px; }
+.nav-toggle-lines span:nth-child(1) { transform: translate3d(0, -8px, 0); }
+.nav-toggle-lines span:nth-child(2) { transform: translate3d(0, 0, 0); }
+.nav-toggle-lines span:nth-child(3) { transform: translate3d(0, 8px, 0); }
 
+/* open */
 .nav-toggle--active .nav-toggle-lines span {
-    top: 8px;
-    transition:
-        top 0.2s cubic-bezier(0.4, 0, 0.2, 1) 0s,
-        transform 0.35s cubic-bezier(0.34, 1.4, 0.64, 1) 0.18s,
-        opacity 0.1s ease 0.12s;
+    transform: translate3d(0, 0, 0);
+    transition: transform 0.14s cubic-bezier(0.32, 0, 0.67, 0) 0s;
 }
 
-.nav-toggle--active .nav-toggle-lines span:nth-child(1) { transform: rotate(45deg); }
-.nav-toggle--active .nav-toggle-lines span:nth-child(2) { opacity: 0; }
-.nav-toggle--active .nav-toggle-lines span:nth-child(3) { transform: rotate(-45deg); }
+.nav-toggle--active .nav-toggle-lines span::before {
+    transition:
+        transform 0.2s cubic-bezier(0.33, 1, 0.68, 1) 0.12s,
+        opacity 0.08s linear 0.06s;
+}
+
+.nav-toggle--active .nav-toggle-lines span:nth-child(1)::before { transform: rotate(45deg); }
+.nav-toggle--active .nav-toggle-lines span:nth-child(2)::before { opacity: 0; transform: scaleX(0.2); }
+.nav-toggle--active .nav-toggle-lines span:nth-child(3)::before { transform: rotate(-45deg); }
 
 @media (prefers-reduced-motion: reduce) {
     .nav-toggle-lines span,
-    .nav-toggle--active .nav-toggle-lines span {
+    .nav-toggle-lines span::before,
+    .nav-toggle--active .nav-toggle-lines span,
+    .nav-toggle--active .nav-toggle-lines span::before {
         transition: none;
     }
 }
@@ -2926,4 +2945,106 @@ html {
     .contact .contact-header {
         margin-bottom: var(--tekstblok-ruimte) !important;
     }
+    /* onder de sociale-media-knoppen */
+    .contact {
+        padding-bottom: var(--tekstblok-ruimte) !important;
+    }
+
+    /* footer: 80px onder "algemene voorwaarden" */
+    .footer {
+        padding-bottom: var(--tekstblok-ruimte) !important;
+    }
+    .footer p {
+        padding-bottom: 0 !important;
+    }
+}
+
+/* =========================================================
+   PROJECTVIDEO'S: PLAY/PAUZE-KNOP (desktop en tablet)
+   Thumbnail + knop in de stijl van de carrouselpijlen.
+   De class .video-klik wordt alleen vanaf 769px gezet (script.js).
+   ========================================================= */
+.video-klik .projecten-video {
+    pointer-events: none; /* geen YouTube-knoppen/hover-balken */
+}
+
+.video-klik .video-thumb {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 1;
+    transition: opacity 0.4s ease;
+}
+
+.video-klik.is-playing.is-loaded .video-thumb {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.video-play-btn {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: 2;
+    width: 64px;
+    height: 64px;
+    margin: -32px 0 0 -32px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: transparent;
+    border: 2px solid #ffffff;
+    border-radius: var(--border-radius-full);
+    cursor: pointer;
+    transition: background-color 0.3s ease, border-color 0.3s ease, opacity 0.3s ease;
+}
+
+.video-play-btn svg {
+    display: block;
+}
+
+/* play-driehoek optisch centreren */
+.video-klik:not(.is-playing) .video-play-btn svg {
+    margin-left: 4px;
+}
+
+.video-play-btn:hover,
+.video-play-btn:focus-visible {
+    background-color: #001427;
+    border-color: transparent;
+    outline: none;
+}
+
+/* Tijdens afspelen: pauzeknop alleen tonen bij hover (muis) */
+@media (hover: hover) {
+    .video-klik.is-playing .video-play-btn {
+        opacity: 0;
+    }
+    .video-klik.is-playing:hover .video-play-btn,
+    .video-klik.is-playing .video-play-btn:focus-visible {
+        opacity: 1;
+    }
+}
+
+/* Carrousel mag niet zelf opzij scrollen (bv. door focus op de play-knop) */
+.projecten-carousel .carousel-container {
+    overflow: hidden;
+    overflow: clip;
+}
+
+/* =========================================================
+   PROJECTEN-CARROUSEL: pijlen uit aan begin/eind, vloeiende balk
+   ========================================================= */
+.projecten-carousel .carousel-btn:disabled {
+    opacity: 0.3;
+    cursor: default;
+    pointer-events: none;
+}
+
+.projecten-carousel .progress-fill {
+    transition: width 0.6s cubic-bezier(0.65, 0, 0.35, 1) !important;
+    will-change: width;
 }

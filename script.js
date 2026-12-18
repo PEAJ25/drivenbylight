@@ -94,95 +94,23 @@ document.querySelectorAll('.fade-in').forEach(element => {
 
 // Project Carousel functionality
 const projectCarouselBtns = document.querySelectorAll('.projecten-carousel .carousel-btn');
-const projectPaginationNumbers = document.querySelectorAll('.projecten-carousel .page-number');
 const projectProgressFill = document.querySelector('.projecten-carousel .progress-fill');
 const projectCarouselTrack = document.querySelector('.projecten-carousel .carousel-track');
 let currentProjectSlide = 0;
 const totalProjectSlides = 6;
-let totalCyclesCompleted = 0; // Track how many times we've cycled through all slides
-let projectAutoProgressInterval;
-let projectProgressInterval;
-let projectCurrentProgress = 0;
-const projectProgressDuration = 15000; // 15 seconds per slide
-const projectProgressStep = 100 / (projectProgressDuration / 50); // Update every 50ms
-
-function startProjectAutoProgress() {
-    // Reset progress
-    projectCurrentProgress = 0;
-    if (projectProgressFill) {
-        projectProgressFill.style.width = '0%';
-    }
-
-    // Clear any existing intervals
-    clearInterval(projectAutoProgressInterval);
-    clearInterval(projectProgressInterval);
-
-    // Start progress bar animation
-    projectProgressInterval = setInterval(() => {
-        projectCurrentProgress += projectProgressStep;
-        if (projectCurrentProgress >= 100) {
-            projectCurrentProgress = 100;
-            if (projectProgressFill) {
-                projectProgressFill.style.width = '100%';
-            }
-
-            // Move to next slide
-            setTimeout(() => {
-                const wasLastSlide = currentProjectSlide === totalProjectSlides - 1;
-                currentProjectSlide++;
-                if (currentProjectSlide >= totalProjectSlides) {
-                    currentProjectSlide = 0;
-                }
-
-                if (wasLastSlide) {
-                    // Special animation for last to first transition - show both projects
-                    projectCarouselTrack.style.transition = 'none';
-                    projectCarouselTrack.style.transform = `translateX(${totalProjectSlides * 100}%)`;
-
-                    setTimeout(() => {
-                        projectCarouselTrack.style.transition = 'transform 0.6s ease';
-                        projectCarouselTrack.style.transform = `translateX(-${currentProjectSlide * 100}%)`;
-                    }, 50);
-                } else {
-                    // Normal transition
-                    projectCarouselTrack.style.transition = 'transform 0.6s ease';
-                    projectCarouselTrack.style.transform = `translateX(-${currentProjectSlide * 100}%)`;
-                }
-
-                updateProjectCarousel(); // Update numbering and UI
-                startProjectAutoProgress(); // Restart progress for next slide
-            }, 200);
-        } else {
-            if (projectProgressFill) {
-                projectProgressFill.style.width = `${projectCurrentProgress}%`;
-            }
-        }
-    }, 50);
-}
-
-function resetProjectAutoProgress() {
-    clearInterval(projectAutoProgressInterval);
-    clearInterval(projectProgressInterval);
-    startProjectAutoProgress();
-}
 
 projectCarouselBtns.forEach(btn => {
     btn.addEventListener('click', () => {
+        // Geen rondgang: stoppen bij project 1 en project 6
         if (btn.classList.contains('next')) {
+            if (currentProjectSlide >= totalProjectSlides - 1) return;
             currentProjectSlide++;
-            if (currentProjectSlide >= totalProjectSlides) {
-                currentProjectSlide = 0;
-            }
         } else {
-            // Previous button logic
+            if (currentProjectSlide <= 0) return;
             currentProjectSlide--;
-            if (currentProjectSlide < 0) {
-                currentProjectSlide = totalProjectSlides - 1;
-            }
         }
 
         updateProjectCarousel();
-        resetProjectAutoProgress(); // Restart auto progress after user interaction
     });
 });
 
@@ -194,29 +122,27 @@ function updateProjectCarousel() {
     });
 
     // Update slide position with ease
-    projectCarouselTrack.style.transition = 'transform 0.6s ease';
+    projectCarouselTrack.style.transition = 'transform 0.6s cubic-bezier(0.65, 0, 0.35, 1)';
     projectCarouselTrack.style.transform = `translateX(-${currentProjectSlide * 100}%)`;
 
-    // Update progress bar
+    // Voortgangsbalk: toont de positie (1/6 ... 6/6)
     const progressPercentage = ((currentProjectSlide + 1) / totalProjectSlides) * 100;
     projectProgressFill.style.width = `${progressPercentage}%`;
 
-    // Update pagination numbers to cycle between 1-6
-    const projectPageNumbers = document.querySelectorAll('.projecten-carousel .page-number');
-    projectPageNumbers[0].textContent = currentProjectSlide + 1; // Current slide (1-6)
-    projectPageNumbers[2].textContent = totalProjectSlides; // Always show 6 as max
+    // Paginanummer
+    const currentNumber = document.querySelector('.projecten-carousel .page-number.current');
+    if (currentNumber) currentNumber.textContent = currentProjectSlide + 1;
 
-    // Update current page indicator
-    projectPageNumbers.forEach(num => num.classList.remove('current'));
-    projectPageNumbers[1].classList.add('current');
-
-    // Show/hide previous button based on current slide
+    // Pijlen uitschakelen aan het begin en eind
     const prevBtn = document.querySelector('.projecten-carousel .carousel-btn.prev');
-    if (currentProjectSlide === 0) {
-        prevBtn.classList.add('hidden');
-    } else {
-        prevBtn.classList.remove('hidden');
-    }
+    const nextBtn = document.querySelector('.projecten-carousel .carousel-btn.next');
+    if (prevBtn) prevBtn.disabled = currentProjectSlide === 0;
+    if (nextBtn) nextBtn.disabled = currentProjectSlide === totalProjectSlides - 1;
+}
+
+// Beginstand van de projecten-carrousel (pijl links uit, balk op 1/6)
+if (projectCarouselTrack && projectProgressFill) {
+    updateProjectCarousel();
 }
 
 // Photo Services Carousel functionality (video service section)
@@ -419,3 +345,104 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 });
+
+// ============================================================
+// Projectvideo's
+// Mobiel (tot 768px): video's spelen automatisch, zoals altijd.
+// Desktop/tablet: video staat stil met een thumbnail en een
+// play/pauze-knop in de stijl van de carrouselpijlen.
+// ============================================================
+(function () {
+    const projectVideos = document.querySelectorAll('.projecten-carousel .projecten-video');
+    const isDesktop = window.matchMedia('(min-width: 769px)').matches;
+
+    const ICON_PLAY = '<svg width="22" height="24" viewBox="0 0 22 24" aria-hidden="true"><path d="M3 1.5v21L21 12z" fill="#fff"/></svg>';
+    const ICON_PAUSE = '<svg width="20" height="24" viewBox="0 0 20 24" aria-hidden="true"><rect x="2" y="1" width="5" height="22" rx="1" fill="#fff"/><rect x="13" y="1" width="5" height="22" rx="1" fill="#fff"/></svg>';
+
+    function videoId(url) {
+        const match = url.match(/embed\/([^?]+)/);
+        return match ? match[1] : '';
+    }
+
+    function sendCommand(iframe, func) {
+        if (!iframe.contentWindow) return;
+        iframe.contentWindow.postMessage(JSON.stringify({ event: 'command', func: func, args: [] }), '*');
+    }
+
+    if (!isDesktop) {
+        projectVideos.forEach(iframe => { iframe.src = iframe.dataset.src; });
+        return;
+    }
+
+    const players = [];
+
+    projectVideos.forEach(iframe => {
+        const box = iframe.closest('.projecten-video-background');
+        const id = videoId(iframe.dataset.src);
+        box.classList.add('video-klik');
+
+        const thumb = document.createElement('img');
+        thumb.className = 'video-thumb';
+        thumb.alt = '';
+        thumb.src = `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`;
+        thumb.addEventListener('error', () => {
+            thumb.src = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+        }, { once: true });
+
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'video-play-btn';
+
+        box.append(thumb, button);
+
+        const player = { iframe, box, button, loaded: false, playing: false };
+        players.push(player);
+
+        function render() {
+            box.classList.toggle('is-playing', player.playing);
+            button.innerHTML = player.playing ? ICON_PAUSE : ICON_PLAY;
+            button.setAttribute('aria-label', player.playing ? 'Video pauzeren' : 'Video afspelen');
+        }
+
+        player.play = () => {
+            players.forEach(other => { if (other !== player) other.pause(); });
+            if (!player.loaded) {
+                // eerste keer: video laden en direct afspelen
+                const url = iframe.dataset.src.replace('autoplay=0', 'autoplay=1');
+                iframe.src = url + (url.includes('enablejsapi') ? '' : '&enablejsapi=1');
+                iframe.addEventListener('load', () => box.classList.add('is-loaded'), { once: true });
+                player.loaded = true;
+            } else {
+                sendCommand(iframe, 'playVideo');
+            }
+            player.playing = true;
+            render();
+        };
+
+        player.pause = () => {
+            if (!player.playing) return;
+            sendCommand(iframe, 'pauseVideo');
+            player.playing = false;
+            render();
+        };
+
+        button.addEventListener('click', () => {
+            player.playing ? player.pause() : player.play();
+        });
+
+        render();
+    });
+
+    // Reserve voor browsers zonder overflow: clip: container nooit laten verschuiven
+    const container = document.querySelector('.projecten-carousel .carousel-container');
+    if (container) {
+        container.addEventListener('scroll', () => { container.scrollLeft = 0; container.scrollTop = 0; });
+    }
+
+    // Video pauzeren zodra er naar een ander project geschoven wordt
+    const track = document.querySelector('.projecten-carousel .carousel-track');
+    if (track) {
+        new MutationObserver(() => players.forEach(p => p.pause()))
+            .observe(track, { attributes: true, attributeFilter: ['style'] });
+    }
+})();
