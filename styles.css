@@ -3121,3 +3121,38 @@ html {
     opacity: 1 !important;
     color: var(--color-primary) !important;
 }
+
+/* =========================================================
+   TABLET (415px – 1366px): VIDEO- EN PHOTO SERVICES-CARROUSELS
+   Pijlen op dezelfde hoogte als in de projecten-carrousel
+   (160px boven de onderkant), de paginering er netjes onder,
+   links uitgelijnd met de pijlen.
+   ========================================================= */
+@media (min-width: 415px) and (max-width: 1366px) {
+    .photo-services .photo-carousel-controls,
+    .photo-service-section .photo-carousel-controls {
+        bottom: 160px !important;
+        left: 160px !important;
+        right: auto !important;
+    }
+
+    .photo-services .photo-carousel-progress,
+    .photo-service-section .photo-carousel-progress {
+        bottom: 80px !important;
+        left: 160px !important;
+        right: auto !important;
+        padding: 0 !important;
+        width: auto !important;
+        justify-content: flex-start !important;
+    }
+}
+
+/* Smallere tablets: iets dichter bij de rand, zoals de projecten-carrousel */
+@media (min-width: 415px) and (max-width: 810px) {
+    .photo-services .photo-carousel-controls,
+    .photo-service-section .photo-carousel-controls,
+    .photo-services .photo-carousel-progress,
+    .photo-service-section .photo-carousel-progress {
+        left: 80px !important;
+    }
+}
