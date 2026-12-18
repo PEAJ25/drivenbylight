@@ -2788,7 +2788,7 @@ a:hover::after {
 
 @media (max-width: 768px) {
     :root {
-        --menu-hoogte: 64px;
+        --menu-hoogte: 72px; /* zelfde hoogte als de contactknoppen */
         --menu-rand: 24px;
         --menu-boven: 12px;
     }
@@ -2809,6 +2809,14 @@ a:hover::after {
     border-radius: 80px;
     box-shadow: none;
     transition: box-shadow 0.3s ease;
+}
+
+/* Mobiel: menu-icoon visueel op 24px van de rand, net als het logo
+   (de knop heeft 8px eigen padding als groter tikvlak) */
+@media (max-width: 768px) {
+    .nav-toggle {
+        margin-right: -8px;
+    }
 }
 
 /* Schaduw pas tonen zodra er gescrold is (class gezet in script.js) */
@@ -2853,6 +2861,24 @@ html {
 @media (max-width: 414px) {
     :root {
         --tekstblok-ruimte: 80px;
+        --tekstblok-zijkant: 24px; /* zelfde als het menu */
+    }
+
+    /* zijkanten: overal 24px, zodat alle tekstblokken op één lijn staan */
+    .projecten-header-content {
+        width: 100% !important;
+        padding-left: var(--tekstblok-zijkant) !important;
+        padding-right: var(--tekstblok-zijkant) !important;
+        box-sizing: border-box;
+    }
+    .projecten-header-description {
+        width: auto !important;
+    }
+    .services .service-content,
+    .photo-service-section .text-column,
+    .contact .container {
+        padding-left: var(--tekstblok-zijkant) !important;
+        padding-right: var(--tekstblok-zijkant) !important;
     }
 
     /* projecten */
