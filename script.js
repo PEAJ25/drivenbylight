@@ -31,46 +31,24 @@ function disableCookies() {
     });
 }
 
-// Mobile navigation toggle
+// Mobile navigation toggle (icoon-animatie zit in de CSS)
 const navToggle = document.querySelector('.nav-toggle');
 const navMenu = document.querySelector('.nav-menu');
-const navToggleIcon = document.querySelector('.nav-toggle-icon');
+
+function setMenuOpen(open) {
+    navMenu.classList.toggle('nav-menu--active', open);
+    navToggle.classList.toggle('nav-toggle--active', open);
+    navToggle.setAttribute('aria-expanded', open);
+    navToggle.setAttribute('aria-label', open ? 'Menu sluiten' : 'Menu openen');
+}
 
 navToggle.addEventListener('click', () => {
-    const isActive = navMenu.classList.toggle('nav-menu--active');
-    navToggle.classList.toggle('nav-toggle--active');
-
-    // Toggle icon between menu and close with fade effect
-    if (isActive) {
-        // Fade out menu icon
-        navToggleIcon.style.opacity = '0';
-        setTimeout(() => {
-            navToggleIcon.src = 'images/icons/close-mobile.svg';
-            navToggleIcon.style.opacity = '1';
-        }, 150);
-    } else {
-        // Fade out close icon
-        navToggleIcon.style.opacity = '0';
-        setTimeout(() => {
-            navToggleIcon.src = 'images/icons/menu-mobile.svg';
-            navToggleIcon.style.opacity = '1';
-        }, 150);
-    }
+    setMenuOpen(!navMenu.classList.contains('nav-menu--active'));
 });
 
 // Close menu when clicking on navigation links
 document.querySelectorAll('.nav-menu a').forEach(link => {
-    link.addEventListener('click', () => {
-        navMenu.classList.remove('nav-menu--active');
-        navToggle.classList.remove('nav-toggle--active');
-
-        // Animate back to menu icon
-        navToggleIcon.style.opacity = '0';
-        setTimeout(() => {
-            navToggleIcon.src = 'images/icons/menu-mobile.svg';
-            navToggleIcon.style.opacity = '1';
-        }, 150);
-    });
+    link.addEventListener('click', () => setMenuOpen(false));
 });
 
 // Schaduw onder het menu tonen zodra er gescrold is
