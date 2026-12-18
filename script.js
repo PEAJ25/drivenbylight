@@ -73,6 +73,14 @@ document.querySelectorAll('.nav-menu a').forEach(link => {
     });
 });
 
+// Schaduw onder het menu tonen zodra er gescrold is
+const siteHeader = document.querySelector('.header');
+function updateHeaderShadow() {
+    siteHeader.classList.toggle('header--gescrold', window.scrollY > 0);
+}
+window.addEventListener('scroll', updateHeaderShadow, { passive: true });
+updateHeaderShadow();
+
 // Smooth scrolling for navigation links
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', function (e) {

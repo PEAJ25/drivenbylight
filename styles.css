@@ -328,7 +328,7 @@ a:hover::after {
     font-family: var(--font-sans);
     font-size: 20px;
     line-height: 32px;
-    font-weight: 400;
+    font-weight: 500; /* zelfde gewicht als de andere bodytekst */
     color: #ffffff;
     margin: 0;
 }
@@ -352,7 +352,7 @@ a:hover::after {
     border-radius: 80px;
     background-color: transparent;
     color: #ffffff;
-    border: none;
+    border: 2px solid currentColor; /* omlijning in de tekstkleur */
     font-family: var(--font-sans);
     font-size: 24px;
     line-height: 24px;
@@ -2693,4 +2693,114 @@ a:hover::after {
    waardoor alles erna alleen op schermen tot 414px geldt. Deze accolades sluiten ze
    expliciet af zonder dat gedrag te veranderen. */
 }
+}
+
+/* =========================================================
+   CARROUSEL-PIJLEN GELIJK AAN DE PROJECTEN-CARROUSEL
+   Pijlen en voortgangsbalk van video services (.photo-services)
+   en photo services (.photo-service-section) staan op dezelfde
+   afstand van de onderkant als bij de projecten-carrousel.
+   ========================================================= */
+.photo-services .photo-carousel-controls,
+.photo-service-section .photo-carousel-controls,
+.photo-services .photo-carousel-progress,
+.photo-service-section .photo-carousel-progress {
+    top: auto !important;
+    padding-bottom: 0 !important;
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+    transform: none !important;
+}
+
+/* Desktop en tablet: pijlen 160px, balk 211px boven de onderkant */
+.photo-services .photo-carousel-controls,
+.photo-service-section .photo-carousel-controls {
+    bottom: 160px !important;
+}
+.photo-services .photo-carousel-progress,
+.photo-service-section .photo-carousel-progress {
+    bottom: 180px !important;
+}
+
+/* Tot 810px: pijlen 20px boven de onderkant (zoals projecten) */
+@media (max-width: 810px) {
+    .photo-services .photo-carousel-controls,
+    .photo-service-section .photo-carousel-controls {
+        bottom: 20px !important;
+    }
+}
+
+/* Mobiel tot 414px: pijlen 152px, balk 78px boven de onderkant */
+@media (max-width: 414px) {
+    .photo-services .photo-carousel-controls,
+    .photo-service-section .photo-carousel-controls {
+        bottom: 152px !important;
+    }
+    .photo-services .photo-carousel-progress,
+    .photo-service-section .photo-carousel-progress {
+        bottom: 63px !important;
+    }
+}
+
+/* =========================================================
+   MENU: MEESCROLLEN, KLEINER, AFGERONDE HOEKEN
+   De header blijft bovenin staan tijdens het scrollen.
+   .header  = de ruimte rondom de balk (40px / 24px links en rechts)
+   .nav     = de witte balk zelf, met afgeronde hoeken
+   ========================================================= */
+:root {
+    --menu-hoogte: 96px;
+    --menu-rand: 40px;   /* links en rechts */
+    --menu-boven: 16px;  /* ruimte boven de balk, zodat de hoeken zichtbaar zijn */
+}
+
+@media (max-width: 768px) {
+    :root {
+        --menu-hoogte: 64px;
+        --menu-rand: 24px;
+        --menu-boven: 12px;
+    }
+}
+
+.header {
+    position: sticky !important;
+    top: 0 !important;
+    height: auto !important;
+    padding: var(--menu-boven) var(--menu-rand) 0 !important;
+    background-color: transparent !important;
+}
+
+.nav {
+    height: var(--menu-hoogte) !important;
+    padding: 0 var(--menu-rand) !important;
+    background-color: var(--color-white);
+    border-radius: 80px;
+    box-shadow: none;
+    transition: box-shadow 0.3s ease;
+}
+
+/* Schaduw pas tonen zodra er gescrold is (class gezet in script.js) */
+.header--gescrold .nav {
+    box-shadow: var(--shadow-md);
+}
+
+.nav-logo {
+    height: 40px !important;
+}
+
+@media (max-width: 768px) {
+    .nav-logo {
+        height: 28px !important;
+    }
+}
+
+/* overflow-x: hidden op html/body (mobiel) blokkeert position: sticky;
+   clip knipt net zo goed af zonder dat probleem */
+html, body {
+    overflow-x: clip !important;
+}
+
+/* Ankerlinks niet onder het vaste menu laten verdwijnen */
+html {
+    scroll-padding-top: calc(var(--menu-boven) + var(--menu-hoogte) + 16px);
 }
