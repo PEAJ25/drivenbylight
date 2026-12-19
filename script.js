@@ -295,9 +295,8 @@ document.addEventListener('DOMContentLoaded', function() {
 
 // ============================================================
 // Hero-video zonder YouTube-knoppen
-// YouTube toont bij de start van het afspelen een paar seconden
-// zijn eigen knoppen. De video start daarom achter een stilstaand
-// beeld (.hero-poster) dat pas vervaagt na 4 seconden afspelen.
+// De video speelt meteen (geen stilstaand beeld ervoor; YouTube toont
+// bij de start kort zijn eigen pauzeknop, daar is bewust voor gekozen).
 // De herhaling regelen we zelf (geen YouTube-afspeellijst, dus
 // geen vorige/volgende-knoppen en geen eindscherm).
 // ============================================================
@@ -307,7 +306,6 @@ document.addEventListener('DOMContentLoaded', function() {
     if (!iframe) return;
 
     let duration = 0;
-    let revealed = false;
     let restarting = false;
     let gotInfo = false;
 
@@ -321,17 +319,12 @@ document.addEventListener('DOMContentLoaded', function() {
         iframe.contentWindow.postMessage(JSON.stringify({ event: 'listening', id: 'hero', channel: 'widget' }), '*');
     }
 
-    // Bij het herhalen toont YouTube opnieuw even zijn knoppen: laat het
-    // stilstaande beeld eerst terugkomen, start dan pas de video opnieuw.
+    // Aan het eind zelf terugspoelen en opnieuw afspelen
     function restart() {
         if (restarting) return;
         restarting = true;
-        revealed = false;
-        hero.classList.remove('hero--speelt');
-        setTimeout(() => {
-            send('seekTo', [0, true]);
-            send('playVideo');
-        }, 800);
+        send('seekTo', [0, true]);
+        send('playVideo');
         setTimeout(() => { restarting = false; }, 2500);
     }
 
@@ -355,13 +348,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
         if (info.duration) duration = info.duration;
 
-        if (typeof info.currentTime === 'number') {
-            if (!revealed && !restarting && info.currentTime >= 4 && (!duration || info.currentTime < duration - 1.2)) {
-                revealed = true;
-                hero.classList.add('hero--speelt');
-            }
-            if (duration && info.currentTime >= duration - 1.2) restart();
-        }
+        if (typeof info.currentTime === 'number' && duration && info.currentTime >= duration - 1.2) restart();
 
         if (info.playerState === 0) restart(); // afgelopen: opnieuw
     });
@@ -452,4 +439,29 @@ document.addEventListener('DOMContentLoaded', function() {
     fit();
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
     window.addEventListener('resize', fit);
+})();
+
+// Donkere modus: schakelaar in het menu. De keuze wordt onthouden
+// (localStorage) en in de <head> van elke pagina meteen toegepast.
+(function () {
+    const knop = document.querySelector('.thema-switch');
+    if (!knop) return;
+    const html = document.documentElement;
+    let overgang;
+
+    function zet(donker) {
+        html.classList.toggle('donker', donker);
+        knop.setAttribute('aria-checked', donker ? 'true' : 'false');
+    }
+
+    zet(html.classList.contains('donker'));
+
+    knop.addEventListener('click', () => {
+        const donker = !html.classList.contains('donker');
+        html.classList.add('thema-overgang');
+        zet(donker);
+        try { localStorage.setItem('dbl-thema', donker ? 'donker' : 'licht'); } catch (e) {}
+        clearTimeout(overgang);
+        overgang = setTimeout(() => html.classList.remove('thema-overgang'), 400);
+    });
 })();

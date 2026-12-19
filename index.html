@@ -6,6 +6,7 @@
     <meta name="format-detection" content="telephone=no">
     <title>Video voor jouw bedrijf, Studio Drivenbylight</title>
     <link rel="stylesheet" href="styles.css">
+    <script>try{if(localStorage.getItem('dbl-thema')==='donker')document.documentElement.classList.add('donker')}catch(e){}</script>
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <link rel="icon" type="image/png" href="images/icons/favicon.png">
     </head>
@@ -22,6 +23,12 @@
                 <li><a href="#projecten-header">projecten</a></li>
                 <li><a href="#services">services</a></li>
                 <li><a href="#contact">contact</a></li>
+                <li class="nav-thema">
+                    <button type="button" class="thema-switch" role="switch" aria-checked="false">
+                        <span class="thema-label">donkere modus</span>
+                        <span class="thema-schuif" aria-hidden="true"></span>
+                    </button>
+                </li>
             </ul>
         </nav>
         
@@ -51,7 +58,6 @@
                     allow="autoplay; encrypted-media"
                     allowfullscreen>
                 </iframe>
-                <img class="hero-poster" src="https://i.ytimg.com/vi/U9xosICGMHc/maxresdefault.jpg" alt="" aria-hidden="true">
             </div>
             <div class="hero-overlay">
             </div>

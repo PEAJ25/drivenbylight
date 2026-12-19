@@ -1,6 +1,6 @@
 # Drivenbylight website
 
-Portfoliosite van Studio Drivenbylight (video & fotografie), live op https://drivenbylight.com.
+Portfoliosite van Studio Drivenbylight (video & fotografie), live op https://drivenbylight.nl.
 
 ## Techniek
 - Statische site: `index.html` + `styles.css` + `script.js`, geen framework en geen build-stap. Houd het zo, tenzij expliciet anders gevraagd.
