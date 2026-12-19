@@ -328,7 +328,7 @@ a:hover::after {
     font-family: var(--font-sans);
     font-size: 20px;
     line-height: 32px;
-    font-weight: 500; /* zelfde gewicht als de andere bodytekst */
+    font-weight: 400; /* Regular */
     color: #ffffff;
     margin: 0;
 }
@@ -3313,4 +3313,261 @@ html {
 }
 .nav-menu a {
     transition-property: background-color, color, transform, opacity !important;
+}
+
+/* =========================================================
+   COOKIEMELDING: Regular tekst, niet dikker op donkere achtergrond
+   (witte tekst op donkerblauw wordt op een Mac anders vetter getoond)
+   ========================================================= */
+.cookie-notice {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.cookie-text {
+    font-weight: 400 !important;
+}
+
+/* Cookiemelding: 48px ruimte rondom de inhoud (alle schermen) */
+.cookie-notice {
+    padding: 48px !important;
+}
+
+/* =========================================================
+   LOGO'S (MERKEN) — MOBIEL: balk loopt door tot de linker- en
+   rechterrand van het scherm; het eerste logo begint op dezelfde plek.
+   ========================================================= */
+@media (max-width: 414px) {
+    .clients .clients-grid {
+        /* 16px = padding van .container: balk loopt links én rechts tot de rand */
+        width: calc(100% + 32px) !important;
+        max-width: none !important;
+        margin-left: -16px !important;
+        margin-right: -16px !important;
+        padding-left: 40px !important; /* eerste logo begint op dezelfde plek */
+    }
+
+    .clients .client-logo:first-child {
+        justify-content: flex-start !important; /* smal logo niet centreren */
+    }
+}
+
+/* =========================================================
+   FOOTER: telefoonnummer onder ALKMAAR, alleen op mobiel
+   ========================================================= */
+.footer .footer-telefoon {
+    display: none;
+}
+
+@media (max-width: 414px) {
+    .footer .footer-telefoon {
+        display: inline !important;
+    }
+}
+
+/* =========================================================
+   TEKSTPAGINA (cookies.html): kop met logo en sluitknop,
+   koppen en tekst in de huisstijl
+   ========================================================= */
+.pagina-tekst {
+    background-color: var(--color-white);
+}
+
+.tekstpagina-kop {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-sizing: border-box;
+    height: calc(var(--menu-boven) + var(--menu-hoogte));
+    margin: 0;
+    /* zelfde plek als logo en knop in het menu van de homepage */
+    padding: var(--menu-boven) calc(var(--menu-rand) + 16px) 0 calc(var(--menu-rand) + 40px);
+    background-color: var(--color-white);
+}
+
+.tekstpagina-logo img {
+    display: block;
+    height: 40px;
+    width: auto;
+}
+
+.tekstpagina-sluit {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    flex-shrink: 0;
+    border: 2px solid var(--color-primary);
+    border-radius: var(--border-radius-full);
+    color: var(--color-primary);
+    background-color: transparent;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.tekstpagina-sluit:hover,
+.tekstpagina-sluit:focus-visible {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+}
+
+@media (hover: none) {
+    .tekstpagina-sluit:hover {
+        background-color: transparent;
+        color: var(--color-primary);
+    }
+}
+
+.tekstpagina {
+    max-width: 960px;
+    padding: 160px 160px 160px 160px;
+    color: var(--color-primary);
+}
+
+.tekstpagina-titel {
+    font-family: var(--font-serif);
+    font-size: 112px;
+    line-height: 120px;
+    font-weight: 700;
+    margin: 0 0 80px 0;
+}
+
+.tekstpagina-blok + .tekstpagina-blok {
+    margin-top: 64px;
+}
+
+.tekstpagina-subtitel {
+    font-family: var(--font-sans);
+    font-size: 24px;
+    line-height: 32px;
+    font-weight: 600;
+    margin: 0 0 24px 0;
+}
+
+.tekstpagina p {
+    font-family: var(--font-sans);
+    font-size: 24px;
+    line-height: 38.4px;
+    font-weight: 400;
+    margin: 0 0 24px 0;
+}
+
+.tekstpagina p:last-child {
+    margin-bottom: 0;
+}
+
+@media (max-width: 768px) {
+    .tekstpagina-kop {
+        padding-left: calc(var(--menu-rand) + 24px);
+        padding-right: calc(var(--menu-rand) + 12px);
+    }
+
+    .tekstpagina-logo img {
+        height: 28px;
+    }
+
+    .tekstpagina-sluit {
+        width: 48px;
+        height: 48px;
+    }
+
+    .tekstpagina {
+        padding: 80px 24px;
+    }
+
+    .tekstpagina-titel {
+        font-size: 64px;
+        line-height: 64px;
+        margin-bottom: 48px;
+    }
+
+    .tekstpagina-blok + .tekstpagina-blok {
+        margin-top: 48px;
+    }
+
+}
+
+/* tekst: zelfde maten als de bodytekst op de homepage */
+.pagina-tekst .tekstpagina p {
+    font-size: 24px !important;
+    line-height: 38.4px !important;
+}
+
+@media (max-width: 414px) {
+    .pagina-tekst .tekstpagina p {
+        font-size: 18px !important;
+        line-height: 24px !important;
+    }
+}
+
+/* sluitknop en logo: geen onderstreping van de algemene linkstijl */
+.tekstpagina-kop a {
+    text-decoration: none !important;
+}
+
+.tekstpagina-kop a::after,
+.tekstpagina-kop a::before {
+    content: none !important;
+    display: none !important;
+}
+
+/* =========================================================
+   FOOTERLINKS: lijn-animatie bij hover
+   De lijn kort in van rechts naar links; na een korte pauze bouwt
+   een nieuwe lijn zich op vanaf rechts, ook naar links (één richting). Met clip-path, zodat de lijn zelf niet
+   vervormt (strak en vloeiend).
+   ========================================================= */
+.footer-link::after {
+    clip-path: inset(0 0 0 0);
+}
+
+@keyframes footerLijnOpnieuw {
+    0% {
+        clip-path: inset(0 0 0 0);
+        animation-timing-function: cubic-bezier(0.55, 0, 0.75, 0.2);
+    }
+    40% {
+        clip-path: inset(0 100% 0 0);
+    }
+    40.01% {
+        clip-path: inset(0 0 0 100%);
+    }
+    50% {
+        clip-path: inset(0 0 0 100%);
+        animation-timing-function: cubic-bezier(0.2, 0.8, 0.25, 1);
+    }
+    100% {
+        clip-path: inset(0 0 0 0);
+    }
+}
+
+@media (hover: hover) {
+    .footer-link:hover::after,
+    .footer-link:focus-visible::after {
+        animation: footerLijnOpnieuw 0.8s both;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .footer-link:hover::after,
+    .footer-link:focus-visible::after {
+        animation: none;
+    }
+}
+
+/* Footerlinks: alleen de geanimeerde lijn (::after), geen tekstonderstreping
+   ('.footer a' zette text-decoration: underline, waardoor er twee lijnen stonden) */
+.footer .footer-link {
+    text-decoration: none !important;
+}
+
+/* Footerlinks: de lijn staat altijd over de volle breedte van de link
+   (een algemene regel zette de breedte van a::after op 0) */
+.footer .footer-link::after {
+    width: 100% !important;
+    left: 0 !important;
+    right: auto !important;
 }
