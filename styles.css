@@ -3350,6 +3350,15 @@ html {
     .clients .client-logo:first-child {
         justify-content: flex-start !important; /* smal logo niet centreren */
     }
+
+    /* overal precies 40px tussen de logo's: vakken zo breed als het logo */
+    .clients .clients-grid {
+        gap: 40px !important;
+    }
+
+    .clients .client-logo {
+        min-width: 0 !important;
+    }
 }
 
 /* =========================================================
@@ -3370,7 +3379,7 @@ html {
    koppen en tekst in de huisstijl
    ========================================================= */
 .pagina-tekst {
-    background-color: var(--color-white);
+    background-color: #FAF9F7; /* zie 'ONDERKANT' onderaan */
 }
 
 .tekstpagina-kop {
@@ -3570,4 +3579,141 @@ html {
     width: 100% !important;
     left: 0 !important;
     right: auto !important;
+}
+
+/* Footer: telefoonnummer is gewone tekst. Mocht een telefoon het toch
+   als link markeren, dan ziet het er hetzelfde uit en is het niet klikbaar. */
+.footer-telefoon a,
+.footer a[href^="tel"],
+.footer a[x-apple-data-detectors] {
+    color: inherit !important;
+    text-decoration: none !important;
+    font: inherit !important;
+    pointer-events: none !important;
+}
+
+/* =========================================================
+   ONDERKANT: pagina-achtergrond in de footerkleur, zodat een
+   telefoon onder de footer (doorscrollen, balk onderin) geen wit
+   laat zien. De inhoud (main) blijft wit.
+   ========================================================= */
+html,
+body {
+    background-color: #FAF9F7 !important;
+}
+
+main {
+    background-color: var(--color-white);
+}
+
+/* =========================================================
+   TEKSTPAGINA'S: gegevenslijst (privacy) en links in de tekst
+   ========================================================= */
+.tekstpagina-gegevens {
+    margin: 24px 0;
+    font-family: var(--font-sans);
+    font-size: 24px;
+    line-height: 38.4px;
+}
+
+.tekstpagina-gegevens > div + div {
+    margin-top: 16px;
+}
+
+.tekstpagina-gegevens dt {
+    font-weight: 600;
+}
+
+.tekstpagina-gegevens dd {
+    margin: 0;
+    font-weight: 400;
+}
+
+/* links: vaste lijn eronder met dezelfde hover-animatie als de footer */
+.tekstpagina a {
+    color: var(--color-primary);
+    text-decoration: none !important;
+    white-space: nowrap;
+}
+
+.tekstpagina a::after {
+    width: 100% !important;
+    bottom: 2px;
+    clip-path: inset(0 0 0 0);
+}
+
+@media (hover: hover) {
+    .tekstpagina a:hover::after,
+    .tekstpagina a:focus-visible::after {
+        animation: footerLijnOpnieuw 0.8s both;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tekstpagina a:hover::after,
+    .tekstpagina a:focus-visible::after {
+        animation: none;
+    }
+}
+
+@media (max-width: 414px) {
+    .tekstpagina-gegevens {
+        font-size: 18px;
+        line-height: 24px;
+    }
+
+    .tekstpagina-gegevens > div + div {
+        margin-top: 12px;
+    }
+}
+
+/* lange woorden nooit afsnijden (afbreekpunten staan met &shy; in de tekst) */
+.tekstpagina-subtitel,
+.tekstpagina p,
+.tekstpagina-gegevens {
+    hyphens: manual;
+    -webkit-hyphens: manual;
+    overflow-wrap: break-word;
+}
+
+/* wit inhoudsvlak over de volle breedte; de tekstkolom blijft 640px */
+.pagina-tekst .tekstpagina {
+    max-width: none;
+    background-color: var(--color-white);
+}
+
+.pagina-tekst .tekstpagina > * {
+    max-width: 640px;
+}
+
+/* Footer mobiel: het lange streepje op een eigen regel */
+@media (max-width: 414px) {
+    .footer .footer-streep {
+        display: block; /* spatie ervoor valt vanzelf weg */
+    }
+
+    .footer .footer-streep + .tablet-break {
+        display: none !important; /* geen lege regel na het streepje */
+    }
+}
+
+/* =========================================================
+   PROJECTEN — MOBIEL: titels links uitgelijnd zoals
+   "gevel restauratie" (16px vanaf de rand) en altijd passend.
+   Te brede titels worden in script.js kleiner gemaakt.
+   ========================================================= */
+@media (max-width: 414px) {
+    .projecten-carousel .project-content {
+        left: 16px !important;
+        right: 16px !important;
+        width: auto !important;
+        max-width: none !important;
+        transform: translateY(-50%) !important;
+        text-align: left !important;
+    }
+
+    .projecten-carousel .project-content h3 {
+        text-align: left !important;
+        white-space: normal !important;
+    }
 }

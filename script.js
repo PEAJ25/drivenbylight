@@ -404,3 +404,52 @@ document.addEventListener('DOMContentLoaded', function() {
     window.addEventListener('resize', update);
     update();
 })();
+
+// ============================================================
+// Projecten (mobiel): titels passend maken. Is het breedste woord
+// breder dan de ruimte, dan wordt de titel net zo veel kleiner
+// (maximaal 64px, de standaardmaat).
+// ============================================================
+(function () {
+    const titles = [...document.querySelectorAll('.projecten-carousel .project-content h3')];
+    if (!titles.length) return;
+    const mobiel = window.matchMedia('(max-width: 414px)');
+    const MAX = 64;
+
+    function fit() {
+        titles.forEach(title => {
+            title.style.removeProperty('font-size');
+            title.style.removeProperty('line-height');
+        });
+        if (!mobiel.matches) return;
+
+        titles.forEach(title => {
+            const beschikbaar = title.parentElement.clientWidth;
+            if (!beschikbaar) return;
+            // breedte van het breedste woord meten (regels lopen verder vanzelf door)
+            const meet = document.createElement('span');
+            meet.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap;font-size:' + MAX + 'px';
+            title.appendChild(meet);
+            const woorden = title.innerHTML
+                .replace(/<span[^>]*>.*?<\/span>/gi, ' ')
+                .replace(/<br\s*\/?>/gi, ' ')
+                .replace(/<[^>]+>/g, '')
+                .split(/\s+/).filter(Boolean);
+            let breedst = 0;
+            woorden.forEach(woord => {
+                meet.textContent = woord;
+                breedst = Math.max(breedst, meet.getBoundingClientRect().width);
+            });
+            meet.remove();
+            if (breedst > beschikbaar) {
+                const maat = Math.floor(MAX * beschikbaar / breedst * 10) / 10;
+                title.style.setProperty('font-size', maat + 'px', 'important');
+                title.style.setProperty('line-height', maat + 'px', 'important');
+            }
+        });
+    }
+
+    fit();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+    window.addEventListener('resize', fit);
+})();
