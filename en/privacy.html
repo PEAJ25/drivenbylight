@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="format-detection" content="telephone=no">
+    <title>Privacy, Studio Drivenbylight</title>
+    <link rel="alternate" hreflang="nl" href="https://drivenbylight.nl/privacy.html">
+    <link rel="alternate" hreflang="en-GB" href="https://drivenbylight.nl/en/privacy.html">
+    <link rel="alternate" hreflang="x-default" href="https://drivenbylight.nl/privacy.html">
+    <link rel="stylesheet" href="../styles.css">
+    <script src="../thema.js"></script>
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="icon" type="image/png" href="../images/icons/favicon.png">
+</head>
+<body class="pagina-tekst">
+    <header class="tekstpagina-kop">
+        <a href="./" class="tekstpagina-logo" aria-label="To the homepage">
+            <img src="../images/logos/sdbl.svg" alt="drivenbylight">
+        </a>
+        <a href="./" class="tekstpagina-sluit" aria-label="Close and return to the homepage">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M5 5L19 19M19 5L5 19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+        </a>
+    </header>
+
+    <main class="tekstpagina">
+        <h1 class="tekstpagina-titel">privacy</h1>
+
+        <section class="tekstpagina-blok">
+            <h2 class="tekstpagina-subtitel">studio drivenbylight</h2>
+            <p>Studio Drivenbylight specialises primarily in video production and secondarily in photography.</p>
+            <dl class="tekstpagina-gegevens">
+                <div>
+                    <dt>Chamber of Commerce (KVK) number</dt>
+                    <dd><a href="https://www.kvk.nl/orderstraat/product-kiezen/?kvknummer=768485660000" target="_blank" rel="noopener">76848566</a></dd>
+                </div>
+                <div>
+                    <dt>VAT number</dt>
+                    <dd>NL003141080B33</dd>
+                </div>
+                <div>
+                    <dt>Address</dt>
+                    <dd>Branding 11</dd>
+                </div>
+                <div>
+                    <dt>Postcode</dt>
+                    <dd>1822 EG, Alkmaar</dd>
+                </div>
+                <div>
+                    <dt>Email</dt>
+                    <dd><a href="mailto:info@drivenbylight.com">info@drivenbylight.com</a></dd>
+                </div>
+                <div>
+                    <dt>Contact person</dt>
+                    <dd>Pascal Jansen</dd>
+                </div>
+            </dl>
+            <p>Copyright 2026 Studio Drivenbylight.</p>
+        </section>
+
+        <section class="tekstpagina-blok">
+            <h2 class="tekstpagina-subtitel">which personal data are processed?</h2>
+            <p>Studio Drivenbylight processes the email address and the message sent, including any details the sender provides in it.</p>
+        </section>
+
+        <section class="tekstpagina-blok">
+            <h2 class="tekstpagina-subtitel">the purposes and legal basis for processing personal data</h2>
+            <p>Providing information for business purposes.</p>
+        </section>
+
+        <section class="tekstpagina-blok">
+            <h2 class="tekstpagina-subtitel">the legitimate interest of the data controller</h2>
+            <p>Studio Drivenbylight only uses personal data to maintain business contact.</p>
+        </section>
+
+        <section class="tekstpagina-blok">
+            <h2 class="tekstpagina-subtitel">duration of processing / storage of personal data</h2>
+            <p>Studio Drivenbylight keeps personal data for as long as is necessary for the intended purpose. When the service ends, the data are deleted, unless a legal obligation requires Studio Drivenbylight to keep them for a statutory period.</p>
+        </section>
+
+        <section class="tekstpagina-blok">
+            <h2 class="tekstpagina-subtitel">cookies</h2>
+            <p>Studio Drivenbylight uses <a href="cookies.html">cookies</a>.</p>
+        </section>
+
+        <section class="tekstpagina-blok">
+            <h2 class="tekstpagina-subtitel">rights of data subjects</h2>
+            <p>Studio Drivenbylight would like to point out that you can submit a complaint to the Dutch Data Protection Authority (Autoriteit Persoonsgegevens). You can do this via the following website: <a href="https://autoriteitpersoonsgegevens.nl/en" target="_blank" rel="noopener">autoriteitpersoonsgegevens.nl</a>.</p>
+            <p>This privacy statement was drawn up in January 2020 and may be changed if circumstances give reason to do so.</p>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; STUDIO DRIVENBYLIGHT, 2026<span class="footer-streep"> —</span><br class="tablet-break">BRANDING 11, ALKMAAR<span class="footer-telefoon"><br>+31(0)6 5135 1527</span><br><a href="cookies.html" class="footer-link">COOKIES</a> | <a href="privacy.html" class="footer-link" aria-current="page">PRIVACY</a> |<br class="tablet-break-privacy"> <a href="../algemene voorwaarden/Algemene voorwaarden - Studio Drivenbylight.pdf" class="footer-link" target="_blank">TERMS AND CONDITIONS</a></p>
+        </div>
+    </footer>
+    <script>
+        // Sluiten: terug naar de vorige pagina van deze site, op dezelfde plek
+        // (bijvoorbeeld de footer). Direct geopend? Dan naar de homepage.
+        document.querySelector('.tekstpagina-sluit').addEventListener('click', function (e) {
+            try {
+                var vorige = document.referrer && new URL(document.referrer);
+                if (vorige && vorige.origin === location.origin && history.length > 1) {
+                    e.preventDefault();
+                    history.back();
+                }
+            } catch (fout) {}
+        });
+    </script>
+</body>
+</html>

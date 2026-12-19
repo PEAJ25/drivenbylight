@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="format-detection" content="telephone=no">
+    <title>Cookies, Studio Drivenbylight</title>
+    <link rel="alternate" hreflang="nl" href="https://drivenbylight.nl/cookies.html">
+    <link rel="alternate" hreflang="en-GB" href="https://drivenbylight.nl/en/cookies.html">
+    <link rel="alternate" hreflang="x-default" href="https://drivenbylight.nl/cookies.html">
+    <link rel="stylesheet" href="../styles.css">
+    <script src="../thema.js"></script>
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="icon" type="image/png" href="../images/icons/favicon.png">
+</head>
+<body class="pagina-tekst">
+    <header class="tekstpagina-kop">
+        <a href="./" class="tekstpagina-logo" aria-label="To the homepage">
+            <img src="../images/logos/sdbl.svg" alt="drivenbylight">
+        </a>
+        <a href="./" class="tekstpagina-sluit" aria-label="Close and return to the homepage">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M5 5L19 19M19 5L5 19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+        </a>
+    </header>
+
+    <main class="tekstpagina">
+        <h1 class="tekstpagina-titel">cookies</h1>
+
+        <section class="tekstpagina-blok">
+            <h2 class="tekstpagina-subtitel">essential cookies</h2>
+            <p>These cookies make sure our website works properly. We also use them to keep anonymous website statistics.</p>
+            <p>Because these cookies are strictly necessary, you cannot refuse them without affecting how the website works. You can block or delete these cookies by changing your browser settings.</p>
+        </section>
+
+        <section class="tekstpagina-blok">
+            <h2 class="tekstpagina-subtitel">analytical cookies</h2>
+            <p>These cookies collect information that helps us understand how our website is used. They also help us adapt this website to improve your experience.</p>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; STUDIO DRIVENBYLIGHT, 2026<span class="footer-streep"> —</span><br class="tablet-break">BRANDING 11, ALKMAAR<span class="footer-telefoon"><br>+31(0)6 5135 1527</span><br><a href="cookies.html" class="footer-link" aria-current="page">COOKIES</a> | <a href="privacy.html" class="footer-link">PRIVACY</a> |<br class="tablet-break-privacy"> <a href="../algemene voorwaarden/Algemene voorwaarden - Studio Drivenbylight.pdf" class="footer-link" target="_blank">TERMS AND CONDITIONS</a></p>
+        </div>
+    </footer>
+    <script>
+        // Sluiten: terug naar de vorige pagina van deze site, op dezelfde plek
+        // (bijvoorbeeld de footer). Direct geopend? Dan naar de homepage.
+        document.querySelector('.tekstpagina-sluit').addEventListener('click', function (e) {
+            try {
+                var vorige = document.referrer && new URL(document.referrer);
+                if (vorige && vorige.origin === location.origin && history.length > 1) {
+                    e.preventDefault();
+                    history.back();
+                }
+            } catch (fout) {}
+        });
+    </script>
+</body>
+</html>

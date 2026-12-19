@@ -3870,3 +3870,15 @@ html.donker .header--gescrold .nav {
         transition: none !important;
     }
 }
+
+/* =========================================================
+   TAALKEUZE (NL / EN) in het menu
+   Smaller dan de andere menu-items, zodat die op hun plek blijven.
+   De Engelse versie staat in /en/.
+   ========================================================= */
+.nav-menu .nav-taal a,
+.nav-menu .nav-taal a:hover,
+.nav-menu .nav-taal a:active {
+    width: auto !important;
+    padding: 0 24px !important;
+}

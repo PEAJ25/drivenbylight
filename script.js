@@ -1,3 +1,6 @@
+// Taal van de pagina (Engelse versie staat in /en/)
+const ENGELS = document.documentElement.lang.startsWith('en');
+
 // Cookie notice functionality
 const cookieNotice = document.querySelector('.cookie-notice');
 const acceptBtn = document.querySelector('.cookie-accept-btn');
@@ -39,7 +42,7 @@ function setMenuOpen(open) {
     navMenu.classList.toggle('nav-menu--active', open);
     navToggle.classList.toggle('nav-toggle--active', open);
     navToggle.setAttribute('aria-expanded', open);
-    navToggle.setAttribute('aria-label', open ? 'Menu sluiten' : 'Menu openen');
+    navToggle.setAttribute('aria-label', ENGELS ? (open ? 'Close menu' : 'Open menu') : (open ? 'Menu sluiten' : 'Menu openen'));
 }
 
 navToggle.addEventListener('click', () => {
@@ -247,7 +250,7 @@ document.addEventListener('DOMContentLoaded', function() {
         function render() {
             box.classList.toggle('is-playing', player.playing);
             button.innerHTML = player.playing ? ICON_PAUSE : ICON_PLAY;
-            button.setAttribute('aria-label', player.playing ? 'Video pauzeren' : 'Video afspelen');
+            button.setAttribute('aria-label', ENGELS ? (player.playing ? 'Pause video' : 'Play video') : (player.playing ? 'Video pauzeren' : 'Video afspelen'));
         }
 
         player.play = () => {
