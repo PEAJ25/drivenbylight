@@ -441,26 +441,24 @@ document.addEventListener('DOMContentLoaded', function() {
     window.addEventListener('resize', fit);
 })();
 
-// Donkere modus: schakelaar in het menu. De keuze wordt onthouden
-// (localStorage) en in de <head> van elke pagina meteen toegepast.
+// Donkere modus: schakelaar in het menu. De logica (zon, onthouden)
+// staat in thema.js; hier alleen de knop.
 (function () {
     const knop = document.querySelector('.thema-switch');
-    if (!knop) return;
+    if (!knop || !window.dblThema) return;
     const html = document.documentElement;
     let overgang;
 
-    function zet(donker) {
-        html.classList.toggle('donker', donker);
-        knop.setAttribute('aria-checked', donker ? 'true' : 'false');
+    function toon() {
+        knop.setAttribute('aria-checked', html.classList.contains('donker') ? 'true' : 'false');
     }
 
-    zet(html.classList.contains('donker'));
+    toon();
+    document.addEventListener('dbl-thema', toon);
 
     knop.addEventListener('click', () => {
-        const donker = !html.classList.contains('donker');
         html.classList.add('thema-overgang');
-        zet(donker);
-        try { localStorage.setItem('dbl-thema', donker ? 'donker' : 'licht'); } catch (e) {}
+        window.dblThema.kies(!html.classList.contains('donker'));
         clearTimeout(overgang);
         overgang = setTimeout(() => html.classList.remove('thema-overgang'), 400);
     });
