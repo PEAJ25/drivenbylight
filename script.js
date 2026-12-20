@@ -431,6 +431,7 @@ document.addEventListener('DOMContentLoaded', function() {
         titles.forEach(title => {
             title.style.removeProperty('font-size');
             title.style.removeProperty('line-height');
+            title.style.removeProperty('max-width');
         });
 
         titles.forEach(title => {
@@ -440,7 +441,16 @@ document.addEventListener('DOMContentLoaded', function() {
             const i = inhoud.getBoundingClientRect();
             if (!s.width || !i.width) return;
             const marge = Math.max(0, i.left - s.left);
-            const beschikbaar = s.width - 2 * marge;
+            let beschikbaar = s.width - 2 * marge;
+            // Staat de videothumbnail naast de titel (zelfde hoogte), dan
+            // mag de titel niet verder lopen dan tot vlak voor de thumbnail.
+            const video = slide.querySelector('.projecten-video-background');
+            const v = video && video.getBoundingClientRect();
+            if (v && v.width && v.left > i.left && v.top < i.bottom && v.bottom > i.top) {
+                beschikbaar = Math.min(beschikbaar, v.left - i.left - 40);
+                // regels laten afbreken vóór de thumbnail
+                title.style.setProperty('max-width', Math.max(0, beschikbaar) + 'px', 'important');
+            }
             if (beschikbaar <= 0) return;
 
             const stijl = getComputedStyle(title);

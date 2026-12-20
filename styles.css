@@ -4112,12 +4112,13 @@ html.donker .header--gescrold .nav {
 }
 
 /* =========================================================
-   PROJECTEN — brede en liggende tablets (811–1399px, bv. iPad
-   staand en liggend, iPad Pro 1366px): dezelfde indeling als
-   tablet tot 810px. Titel boven,
+   PROJECTEN — brede staande tablets (811–1399px, bv. iPad Pro
+   staand): dezelfde indeling als tablet tot 810px. Titel boven,
    videothumbnail gecentreerd eronder, zodat ze niet overlappen.
+   Liggend staat de titel naast de thumbnail (zoals desktop);
+   script.js maakt de titel dan zo klein dat hij er niet in loopt.
    ========================================================= */
-@media (min-width: 811px) and (max-width: 1399px) {
+@media (min-width: 811px) and (max-width: 1399px) and (orientation: portrait) {
     .projecten-carousel .project-content {
         top: unset !important;
         transform: none !important;
@@ -4136,5 +4137,25 @@ html.donker .header--gescrold .nav {
         left: 50% !important;
         right: auto !important;
         transform: translateX(-50%) !important;
+    }
+}
+
+/* =========================================================
+   PROJECTEN — liggende tablets (811–1399px, bv. iPad liggend,
+   iPad Pro 1366px): titel links naast een kleinere thumbnail.
+   ========================================================= */
+@media (min-width: 811px) and (max-width: 1399px) and (orientation: landscape) {
+    .projecten-carousel .projecten-video-background {
+        width: min(640px, 42vw) !important;
+        height: calc(min(640px, 42vw) * 9 / 16) !important;
+        right: 80px !important;
+        left: auto !important;
+        top: 50% !important;
+        transform: translateY(-50%) !important;
+    }
+
+    .projecten-carousel .projecten-video {
+        width: 100% !important;
+        height: 100% !important;
     }
 }
