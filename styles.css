@@ -3261,7 +3261,7 @@ html {
     filter: none !important;
 }
 
-@media (hover: none) {
+@media (hover: none) and (max-width: 414px) {
     .projecten-carousel .carousel-btn:hover,
     .photo-carousel-btn:hover,
     .video-play-btn:hover {
@@ -3405,7 +3405,7 @@ html {
     color: var(--color-white);
 }
 
-@media (hover: none) {
+@media (hover: none) and (max-width: 414px) {
     .tekstpagina-sluit:hover {
         background-color: transparent;
         color: var(--color-primary);
@@ -3535,7 +3535,7 @@ html {
     }
 }
 
-@media (hover: hover) {
+@media (hover: hover), (min-width: 415px) {
     .footer-link:hover::after,
     .footer-link:focus-visible::after {
         animation: footerLijnOpnieuw 0.8s both;
@@ -3624,7 +3624,7 @@ main {
     clip-path: inset(0 0 0 0);
 }
 
-@media (hover: hover) {
+@media (hover: hover), (min-width: 415px) {
     .tekstpagina a:hover::after,
     .tekstpagina a:focus-visible::after {
         animation: footerLijnOpnieuw 0.8s both;
@@ -3886,7 +3886,7 @@ html.donker .header--gescrold .nav {
 /* =========================================================
    COOKIEMELDING: "Afwijzen" als tertiaire knop (alle schermen)
    Geen omlijning; de rand blijft transparant zodat de knop even
-   hoog blijft als "Accepteren". Bij hover/focus een onderstreping.
+   hoog blijft als "Accepteren". Bij hover/focus verschijnt de rand.
    ========================================================= */
 .cookie-accept-btn.cookie-reject-btn {
     border-color: transparent;
@@ -3897,12 +3897,138 @@ html.donker .header--gescrold .nav {
 .cookie-accept-btn.cookie-reject-btn:hover,
 .cookie-accept-btn.cookie-reject-btn:focus-visible {
     background-color: transparent;
+    border-color: #ffffff;
     color: #ffffff;
-    text-decoration: underline;
-    text-underline-offset: 6px;
 }
 
-/* Video services: voetnoot over luchtopnames, iets kleiner (alle schermen) */
-.service-description .service-note {
-    font-size: 0.85em;
+/* =========================================================
+   VIDEO SERVICES: chip "info luchtopnames" die de tekst uitklapt
+   (<details>/<summary>: werkt met muis, toetsenbord en schermlezer)
+   ========================================================= */
+.video-services .service-description {
+    margin-bottom: 0;
+}
+
+.service-info {
+    margin-top: var(--spacing-md);
+}
+
+.service-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    height: 48px;
+    padding: 0 24px;
+    border: 2px solid var(--color-primary);
+    border-radius: 80px;
+    color: var(--color-primary);
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 1;
+    list-style: none;
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.service-chip::-webkit-details-marker {
+    display: none;
+}
+
+/* plus die bij openen een min wordt (verticale streep klapt weg) */
+.service-chip-icoon {
+    position: relative;
+    width: 12px;
+    height: 12px;
+    flex-shrink: 0;
+}
+
+.service-chip-icoon::before,
+.service-chip-icoon::after {
+    content: '';
+    position: absolute;
+    background-color: currentColor;
+    border-radius: 1px;
+}
+
+.service-chip-icoon::before {
+    left: 0;
+    right: 0;
+    top: 5px;
+    height: 2px;
+}
+
+.service-chip-icoon::after {
+    top: 0;
+    bottom: 0;
+    left: 5px;
+    width: 2px;
+    transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.25, 1);
+}
+
+.service-info[open]:not(.is-sluiten) .service-chip-icoon::after {
+    transform: scaleY(0);
+}
+
+.service-chip:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 4px;
+}
+
+@media (hover: hover), (min-width: 415px) {
+    .service-chip:hover {
+        background-color: var(--color-primary);
+        color: var(--color-white);
+    }
+}
+
+/* 85% van de gewone tekst (24px, mobiel 18px); 'p' heeft overal !important */
+.service-info .service-info-tekst {
+    margin-top: var(--spacing-md);
+    font-size: 20.4px !important;
+}
+
+@media (max-width: 414px) {
+    .service-info .service-info-tekst {
+        font-size: 15.3px !important;
+    }
+}
+
+/* inhoud: script.js animeert de hoogte bij open- en dichtklappen */
+.service-info-inhoud {
+    overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .service-chip-icoon::after { transition: none; }
+}
+
+/* =========================================================
+   COOKIEMELDING: link naar de cookiespagina in de tekst
+   Zelfde onderstreping als de footerlinks (lijn van 2px, lijnanimatie
+   bij hover), maar wit op de donkere melding. Tekst blijft als de rest.
+   ========================================================= */
+.cookie-notice .cookie-link,
+.cookie-notice .cookie-link:hover {
+    color: #ffffff !important;
+    text-decoration: none !important;
+    white-space: nowrap;
+}
+
+.cookie-notice .cookie-link::after {
+    width: 100% !important;
+    left: 0 !important;
+    bottom: -8px; /* 6px onder de tekst, net als de footerlinks */
+    height: 2px;
+    background-color: #ffffff !important;
+    clip-path: inset(0 0 0 0);
+}
+
+@media (hover: hover), (min-width: 415px) {
+    .cookie-notice .cookie-link:hover::after,
+    .cookie-notice .cookie-link:focus-visible::after {
+        animation: footerLijnOpnieuw 0.8s both;
+    }
 }

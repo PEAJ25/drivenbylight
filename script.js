@@ -466,3 +466,69 @@ document.addEventListener('DOMContentLoaded', function() {
         overgang = setTimeout(() => html.classList.remove('thema-overgang'), 400);
     });
 })();
+
+// Chip "meer informatie luchtopnamen": vloeiend open- en dichtklappen.
+// De kop en alinea blijven op hun plek: de kolom centreert de tekst
+// verticaal, dus vóór het openen zetten we het tekstblok vast op zijn
+// huidige hoogte; de nieuwe tekst groeit alleen naar beneden.
+// Zonder JavaScript werkt <details> gewoon, alleen zonder animatie.
+(function () {
+    const stil = window.matchMedia('(prefers-reduced-motion: reduce)');
+    document.querySelectorAll('.service-info').forEach(details => {
+        const chip = details.querySelector('.service-chip');
+        const inhoud = details.querySelector('.service-info-inhoud');
+        const blok = details.closest('.service-content');
+        const kolom = blok && blok.parentElement;
+        if (!chip || !inhoud || !blok || !kolom) return;
+        let animatie = null;
+
+        function zetVast() {
+            if (blok.dataset.vast) return;
+            const k = kolom.getBoundingClientRect();
+            const b = blok.getBoundingClientRect();
+            const boven = b.top - k.top - parseFloat(getComputedStyle(kolom).paddingTop);
+            blok.dataset.vast = '1';
+            kolom.style.setProperty('min-height', k.height + 'px', 'important');
+            kolom.style.setProperty('height', 'auto', 'important');
+            blok.style.setProperty('align-self', 'flex-start', 'important');
+            blok.style.setProperty('margin-top', boven + 'px', 'important');
+        }
+
+        function maakLos() {
+            delete blok.dataset.vast;
+            ['min-height', 'height'].forEach(e => kolom.style.removeProperty(e));
+            ['align-self', 'margin-top'].forEach(e => blok.style.removeProperty(e));
+        }
+
+        function speel(van, naar, klaar) {
+            if (animatie) animatie.cancel();
+            if (stil.matches || !inhoud.animate) { klaar && klaar(); return; }
+            animatie = inhoud.animate(
+                [{ height: van + 'px', opacity: van ? 1 : 0 }, { height: naar + 'px', opacity: naar ? 1 : 0 }],
+                { duration: 400, easing: 'cubic-bezier(0.2, 0.8, 0.25, 1)' }
+            );
+            animatie.onfinish = () => { animatie = null; klaar && klaar(); };
+        }
+
+        chip.addEventListener('click', e => {
+            e.preventDefault();
+            // dicht: begin bij 0 (een gesloten <details> meldt soms toch een hoogte)
+            const huidig = details.open ? inhoud.getBoundingClientRect().height : 0;
+            if (!details.open || details.classList.contains('is-sluiten')) {
+                // openen (ook als hij net aan het dichtklappen was)
+                zetVast();
+                details.classList.remove('is-sluiten');
+                details.open = true;
+                speel(huidig, inhoud.scrollHeight);
+            } else {
+                // dichtklappen: eerst animeren, dan pas sluiten en losmaken
+                details.classList.add('is-sluiten');
+                speel(huidig, 0, () => {
+                    details.open = false;
+                    details.classList.remove('is-sluiten');
+                    maakLos();
+                });
+            }
+        });
+    });
+})();
