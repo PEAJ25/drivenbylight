@@ -4205,3 +4205,13 @@ html.donker .header--gescrold .nav {
         --hero-verschuiving: max(calc(var(--menu-boven) + var(--menu-hoogte) + 48px), calc(18.28vw - 202px));
     }
 }
+
+/* =========================================================
+   COOKIEMELDING — mobiel: knoptekst even groot als de andere
+   primaire knoppen (contactknoppen: 18px)
+   ========================================================= */
+@media (max-width: 414px) {
+    .cookie-notice .cookie-accept-btn {
+        font-size: 18px !important;
+    }
+}
