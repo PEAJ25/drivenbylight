@@ -3882,3 +3882,27 @@ html.donker .header--gescrold .nav {
     width: auto !important;
     padding: 0 24px !important;
 }
+
+/* =========================================================
+   COOKIEMELDING: "Afwijzen" als tertiaire knop (alle schermen)
+   Geen omlijning; de rand blijft transparant zodat de knop even
+   hoog blijft als "Accepteren". Bij hover/focus een onderstreping.
+   ========================================================= */
+.cookie-accept-btn.cookie-reject-btn {
+    border-color: transparent;
+    background-color: transparent;
+    color: #ffffff; /* vast wit: --color-white wordt navy in de donkere modus */
+}
+
+.cookie-accept-btn.cookie-reject-btn:hover,
+.cookie-accept-btn.cookie-reject-btn:focus-visible {
+    background-color: transparent;
+    color: #ffffff;
+    text-decoration: underline;
+    text-underline-offset: 6px;
+}
+
+/* Video services: voetnoot over luchtopnames, iets kleiner (alle schermen) */
+.service-description .service-note {
+    font-size: 0.85em;
+}
