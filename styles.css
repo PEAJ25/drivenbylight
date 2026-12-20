@@ -33,6 +33,7 @@
     --color-secondary: #001427;
     --color-accent: #3498db;
     --color-background: #f8f9fa;
+    --color-beige: #F7F6F2;  /* warme achtergrond (secties, footer); was #FAF9F7 */
     --color-white: #ffffff;
     --color-gray: #6c757d;
     --color-overlay: rgba(26, 26, 26, 0.7);
@@ -98,7 +99,7 @@ ul, ol {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    background-color: #FAF9F7;
+    background-color: var(--color-beige);
 }
 
 /* Typography */
@@ -163,7 +164,7 @@ a:hover::after {
     gap: 48px !important;
     width: 227px !important;
     height: 72px !important;
-    background: #FAF9F7 !important;
+    background: var(--color-beige) !important;
     border-radius: 80px !important;
     flex: none !important;
     order: 1 !important;
@@ -184,7 +185,7 @@ a:hover::after {
     gap: 48px !important;
     width: 227px !important;
     height: 72px !important;
-    background: #FAF9F7 !important;
+    background: var(--color-beige) !important;
     border-radius: 80px !important;
     flex: none !important;
     order: 1 !important;
@@ -206,7 +207,7 @@ a:hover::after {
     gap: 48px !important;
     width: 227px !important;
     height: 72px !important;
-    background: #FAF9F7 !important;
+    background: var(--color-beige) !important;
     border-radius: 80px !important;
     flex: none !important;
     order: 1 !important;
@@ -515,7 +516,7 @@ a:hover::after {
     gap: 48px !important;
     width: 227px !important;
     height: 72px !important;
-    background: #FAF9F7 !important;
+    background: var(--color-beige) !important;
     border-radius: 80px !important;
     flex: none !important;
     order: 1 !important;
@@ -536,7 +537,7 @@ a:hover::after {
     gap: 48px !important;
     width: 227px !important;
     height: 72px !important;
-    background: #FAF9F7 !important;
+    background: var(--color-beige) !important;
     border-radius: 80px !important;
     flex: none !important;
     order: 1 !important;
@@ -558,7 +559,7 @@ a:hover::after {
     gap: 48px !important;
     width: 227px !important;
     height: 72px !important;
-    background: #FAF9F7 !important;
+    background: var(--color-beige) !important;
     border-radius: 80px !important;
     flex: none !important;
     order: 1 !important;
@@ -654,7 +655,7 @@ a:hover::after {
     z-index: 10 !important;
     opacity: 1 !important;
     transition: opacity 0.3s ease !important;
-    background-color: #FAF9F7 !important;
+    background-color: var(--color-beige) !important;
   }
 
 .scroll-arrow-link {
@@ -1328,7 +1329,7 @@ a:hover::after {
 /* Clients Section */
 .clients {
     padding: 0 0 var(--spacing-4xl) 0;
-    background-color: #FAF9F7;
+    background-color: var(--color-beige);
     text-align: center;
     margin: 0;
     display: flex;
@@ -1428,7 +1429,7 @@ a:hover::after {
 /* Contact Section */
 .contact {
     padding: var(--spacing-4xl) 0;
-    background-color: #FAF9F7;
+    background-color: var(--color-beige);
     text-align: center;
     display: flex;
     align-items: center;
@@ -1575,7 +1576,7 @@ a:hover::after {
 
 /* Footer */
 .footer {
-    background-color: #FAF9F7;
+    background-color: var(--color-beige);
     color: #001427;
     text-align: center;
     padding: 80px 0 160px 0;
@@ -1589,7 +1590,7 @@ a:hover::after {
     max-width: none;
     text-align: center;
     color: #001427;
-    background-color: #FAF9F7;
+    background-color: var(--color-beige);
     padding: 20px;
     border-radius: 8px;
 }
@@ -3164,7 +3165,7 @@ html {
    browser de achtergrond van de pagina: maak die gelijk aan de footer.
    ========================================================= */
 html {
-    background-color: #FAF9F7;
+    background-color: var(--color-beige);
 }
 
 /* =========================================================
@@ -3361,7 +3362,7 @@ html {
    koppen en tekst in de huisstijl
    ========================================================= */
 .pagina-tekst {
-    background-color: #FAF9F7; /* zie 'ONDERKANT' onderaan */
+    background-color: var(--color-beige); /* zie 'ONDERKANT' onderaan */
 }
 
 .tekstpagina-kop {
@@ -3581,7 +3582,7 @@ html {
    ========================================================= */
 html,
 body {
-    background-color: #FAF9F7 !important;
+    background-color: var(--color-beige) !important;
 }
 
 main {
@@ -3950,7 +3951,7 @@ html.donker .header--gescrold .nav {
     content: '';
     position: absolute;
     background-color: currentColor;
-    border-radius: 1px;
+    border-radius: 0; /* rechte hoeken, zoals de andere iconen */
 }
 
 .service-chip-icoon::before {
@@ -4030,5 +4031,70 @@ html.donker .header--gescrold .nav {
     .cookie-notice .cookie-link:hover::after,
     .cookie-notice .cookie-link:focus-visible::after {
         animation: footerLijnOpnieuw 0.8s both;
+    }
+}
+
+/* =========================================================
+   PROJECTEN — tablet en desktop: het titelblok blijft binnen het
+   eigen beeld (rechts dezelfde marge als links). Te brede woorden
+   maakt script.js kleiner, zoals op mobiel.
+   ========================================================= */
+@media (min-width: 415px) and (max-width: 810px) {
+    .projecten-carousel .project-content {
+        max-width: min(600px, calc(100% - 160px)) !important;
+    }
+}
+
+@media (min-width: 811px) {
+    .projecten-carousel .project-content {
+        max-width: min(600px, calc(100% - 320px)) !important;
+    }
+}
+
+/* =========================================================
+   HERO: kleine, subtiele pauze/afspeel-knop rechtsonder
+   (alle schermen; knop wordt in script.js toegevoegd)
+   ========================================================= */
+.hero .hero-pauze {
+    position: absolute;
+    right: 40px;
+    bottom: 40px;
+    z-index: 5;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    background-color: rgba(0, 20, 39, 0.25);
+    border: 2px solid rgba(255, 255, 255, 0.6);
+    border-radius: var(--border-radius-full);
+    cursor: pointer;
+    opacity: 0.8;
+    transition: background-color 0.18s ease-out, border-color 0.18s ease-out, opacity 0.18s ease-out;
+}
+
+.hero .hero-pauze.is-gepauzeerd svg {
+    margin-left: 2px; /* driehoek optisch centreren */
+}
+
+.hero .hero-pauze:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 3px;
+}
+
+@media (hover: hover), (min-width: 415px) {
+    .hero .hero-pauze:hover {
+        opacity: 1;
+        background-color: #001427;
+        border-color: transparent;
+    }
+}
+
+@media (max-width: 810px) {
+    .hero .hero-pauze {
+        right: 24px;
+        bottom: 24px;
     }
 }

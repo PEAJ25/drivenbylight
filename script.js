@@ -311,6 +311,28 @@ document.addEventListener('DOMContentLoaded', function() {
     let duration = 0;
     let restarting = false;
     let gotInfo = false;
+    let gepauzeerd = false;
+
+    // Kleine pauze/afspeel-knop rechtsonder in de hero
+    const ICOON_PAUZE = '<svg width="10" height="12" viewBox="0 0 10 12" aria-hidden="true"><rect x="0.5" y="0.5" width="3" height="11" fill="currentColor"/><rect x="6.5" y="0.5" width="3" height="11" fill="currentColor"/></svg>';
+    const ICOON_SPEEL = '<svg width="11" height="12" viewBox="0 0 11 12" aria-hidden="true"><path d="M1 0.8v10.4L10.5 6z" fill="currentColor"/></svg>';
+    const knop = document.createElement('button');
+    knop.type = 'button';
+    knop.className = 'hero-pauze';
+    function toonKnop() {
+        knop.innerHTML = gepauzeerd ? ICOON_SPEEL : ICOON_PAUZE;
+        knop.classList.toggle('is-gepauzeerd', gepauzeerd);
+        knop.setAttribute('aria-label', gepauzeerd
+            ? (ENGELS ? 'Play video' : 'Video afspelen')
+            : (ENGELS ? 'Pause video' : 'Video pauzeren'));
+    }
+    toonKnop();
+    knop.addEventListener('click', () => {
+        gepauzeerd = !gepauzeerd;
+        send(gepauzeerd ? 'pauseVideo' : 'playVideo');
+        toonKnop();
+    });
+    hero.appendChild(knop);
 
     function send(func, args) {
         if (!iframe.contentWindow) return;
@@ -324,7 +346,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // Aan het eind zelf terugspoelen en opnieuw afspelen
     function restart() {
-        if (restarting) return;
+        if (restarting || gepauzeerd) return;
         restarting = true;
         send('seekTo', [0, true]);
         send('playVideo');
@@ -396,26 +418,36 @@ document.addEventListener('DOMContentLoaded', function() {
 })();
 
 // ============================================================
-// Projecten (mobiel): titels passend maken. Is het breedste woord
-// breder dan de ruimte, dan wordt de titel net zo veel kleiner
-// (maximaal 64px, de standaardmaat).
+// Projecten: titels passend maken, op alle schermen. Een titel mag
+// niet buiten zijn eigen beeld lopen: rechts houdt hij dezelfde marge
+// als links. Is het breedste woord breder dan die ruimte, dan wordt
+// de titel net zo veel kleiner (vanaf de maat uit styles.css).
 // ============================================================
 (function () {
     const titles = [...document.querySelectorAll('.projecten-carousel .project-content h3')];
     if (!titles.length) return;
-    const mobiel = window.matchMedia('(max-width: 414px)');
-    const MAX = 64;
 
     function fit() {
         titles.forEach(title => {
             title.style.removeProperty('font-size');
             title.style.removeProperty('line-height');
         });
-        if (!mobiel.matches) return;
 
         titles.forEach(title => {
-            const beschikbaar = title.parentElement.clientWidth;
-            if (!beschikbaar) return;
+            const inhoud = title.parentElement;
+            const slide = title.closest('.project-slide') || inhoud.parentElement;
+            const s = slide.getBoundingClientRect();
+            const i = inhoud.getBoundingClientRect();
+            if (!s.width || !i.width) return;
+            const marge = Math.max(0, i.left - s.left);
+            const beschikbaar = s.width - 2 * marge;
+            if (beschikbaar <= 0) return;
+
+            const stijl = getComputedStyle(title);
+            const MAX = parseFloat(stijl.fontSize);
+            const regel = parseFloat(stijl.lineHeight);
+            const verhouding = regel ? regel / MAX : null;
+
             // breedte van het breedste woord meten (regels lopen verder vanzelf door)
             const meet = document.createElement('span');
             meet.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap;font-size:' + MAX + 'px';
@@ -434,7 +466,9 @@ document.addEventListener('DOMContentLoaded', function() {
             if (breedst > beschikbaar) {
                 const maat = Math.floor(MAX * beschikbaar / breedst * 10) / 10;
                 title.style.setProperty('font-size', maat + 'px', 'important');
-                title.style.setProperty('line-height', maat + 'px', 'important');
+                if (verhouding) {
+                    title.style.setProperty('line-height', Math.round(maat * verhouding * 10) / 10 + 'px', 'important');
+                }
             }
         });
     }
