@@ -3193,10 +3193,10 @@ html {
 }
 
 /* =========================================================
-   COOKIEMELDING: zelfde ronde hoeken als het menu (80px)
+   COOKIEMELDING: ronde hoeken van 40px (alle schermen)
    ========================================================= */
 .cookie-notice {
-    border-radius: 80px !important;
+    border-radius: 40px !important;
 }
 
 /* =========================================================
