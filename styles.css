@@ -4232,7 +4232,7 @@ html.donker .header--gescrold .nav {
 
 /* =========================================================
    COOKIEMELDING — mobiel: links en rechts dezelfde ruimte als
-   het menu (24px), en boven/onder 8px minder padding (40px).
+   het menu (24px); padding 40px boven/onder en 24px links/rechts.
    ========================================================= */
 @media (max-width: 414px) {
     .cookie-notice {
@@ -4243,6 +4243,8 @@ html.donker .header--gescrold .nav {
         transform: none !important;
         padding-top: 40px !important;
         padding-bottom: 40px !important;
+        padding-left: 24px !important;
+        padding-right: 24px !important;
         /* kleine schermen: nooit hoger dan het scherm, dan scrollt de melding */
         max-height: calc(100vh - 80px);
         max-height: calc(100dvh - 80px);
