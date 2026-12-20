@@ -3703,8 +3703,8 @@ main {
 
 /* =========================================================
    DONKERE MODUS
-   Schakelaar in het menu (onder 1200px in het uitklapmenu, op
-   desktop compact in de menubalk). De keuze wordt onthouden en geldt op alle
+   Schakelaar in het uitklapmenu (mobiel) en onderaan de footer
+   (tablet en desktop). De keuze wordt onthouden en geldt op alle
    pagina's: script.js en een regel in de <head> zetten html.donker.
    Kleuren: wit wordt donker navy, #FAF9F7 wordt een iets lichter
    navy, tekst wordt #F8F9FA.
@@ -3769,44 +3769,21 @@ main {
     border-radius: 80px;
 }
 
-/* Desktop: compacte schakelaar in de menubalk, na de taalkeuze.
-   Het woord "donkere modus" blijft voor schermlezers, maar is niet
-   zichtbaar (de knop heeft verder alleen het schuifje). */
-@media (min-width: 1200px) {
+/* Mobiel: schakelaar in het uitklapmenu. Tablet en desktop: in het
+   midden onderaan de footer, met dezelfde tekst. */
+.footer-thema {
+    display: none;
+}
+
+@media (min-width: 415px) {
     .nav-menu .nav-thema {
-        margin-top: 0;
+        display: none !important;
+    }
+
+    .footer .footer-thema {
         display: flex;
-        align-items: center;
-    }
-
-    .nav-menu .thema-switch {
-        padding: 8px;
-    }
-
-    .nav-menu .thema-label {
-        position: absolute;
-        width: 1px;
-        height: 1px;
-        overflow: hidden;
-        clip: rect(0 0 0 0);
-        clip-path: inset(50%);
-        white-space: nowrap;
-    }
-
-    .nav-menu .thema-schuif {
-        width: 44px;
-        height: 24px;
-    }
-
-    .nav-menu .thema-schuif::after {
-        top: 3px;
-        left: 3px;
-        width: 14px;
-        height: 14px;
-    }
-
-    .nav-menu .thema-switch[aria-checked="true"] .thema-schuif::after {
-        transform: translateX(20px);
+        justify-content: center;
+        margin-top: var(--spacing-lg);
     }
 }
 
@@ -3821,14 +3798,14 @@ html.donker {
     --color-primary: #F8F9FA;
     --color-secondary: #F8F9FA;
     --color-text: #F8F9FA;
-    --color-white: #001427;
-    --color-background: #0C223A;
+    --color-white: #111418;
+    --color-background: #1A1E23;
     color-scheme: dark;
-    background-color: #0C223A !important;
+    background-color: #1A1E23 !important;
 }
 
 html.donker body {
-    background-color: #0C223A !important;
+    background-color: #1A1E23 !important;
     color: #F8F9FA;
 }
 
@@ -3858,13 +3835,13 @@ html.donker .contact,
 html.donker .footer,
 html.donker .footer p,
 html.donker .pagina-tekst {
-    background-color: #0C223A !important;
+    background-color: #1A1E23 !important;
 }
 
 html.donker .nav-menu a:hover,
 html.donker .nav-menu a:active,
 html.donker .nav-menu a.active {
-    background: #0C223A !important;
+    background: #1A1E23 !important;
 }
 
 /* Navy logo's en iconen worden licht; witte details worden donker */
@@ -3880,7 +3857,7 @@ html.donker .scroll-arrow-icon {
 html.donker .contact-btn:hover,
 html.donker .contact-btn:focus-visible {
     background-color: #F8F9FA !important;
-    color: #001427 !important;
+    color: #111418 !important;
 }
 
 html.donker .social-link:hover .social-icon,
@@ -3890,7 +3867,7 @@ html.donker .social-link.youtube:hover .social-icon {
 }
 
 html.donker .cookie-notice {
-    background-color: #0C223A;
+    background-color: #1A1E23;
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
 }
 
@@ -4135,11 +4112,12 @@ html.donker .header--gescrold .nav {
 }
 
 /* =========================================================
-   PROJECTEN — brede tablets (811–1199px, bv. iPad staand en
-   liggend): dezelfde indeling als tablet tot 810px. Titel boven,
+   PROJECTEN — brede en liggende tablets (811–1399px, bv. iPad
+   staand en liggend, iPad Pro 1366px): dezelfde indeling als
+   tablet tot 810px. Titel boven,
    videothumbnail gecentreerd eronder, zodat ze niet overlappen.
    ========================================================= */
-@media (min-width: 811px) and (max-width: 1199px) {
+@media (min-width: 811px) and (max-width: 1399px) {
     .projecten-carousel .project-content {
         top: unset !important;
         transform: none !important;

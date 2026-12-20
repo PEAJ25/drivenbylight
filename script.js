@@ -478,27 +478,29 @@ document.addEventListener('DOMContentLoaded', function() {
     window.addEventListener('resize', fit);
 })();
 
-// Donkere modus: schakelaar in het menu. De logica (zon, onthouden)
-// staat in thema.js; hier alleen de knop.
+// Donkere modus: schakelaars in het menu (mobiel) en in de footer
+// (tablet en desktop). De logica (zon, onthouden) staat in thema.js;
+// hier alleen de knoppen.
 (function () {
-    const knop = document.querySelector('.thema-switch');
-    if (!knop || !window.dblThema) return;
+    const knoppen = [...document.querySelectorAll('.thema-switch')];
+    if (!knoppen.length || !window.dblThema) return;
     const html = document.documentElement;
     let overgang;
 
     function toon() {
-        knop.setAttribute('aria-checked', html.classList.contains('donker') ? 'true' : 'false');
+        const donker = html.classList.contains('donker') ? 'true' : 'false';
+        knoppen.forEach(knop => knop.setAttribute('aria-checked', donker));
     }
 
     toon();
     document.addEventListener('dbl-thema', toon);
 
-    knop.addEventListener('click', () => {
+    knoppen.forEach(knop => knop.addEventListener('click', () => {
         html.classList.add('thema-overgang');
         window.dblThema.kies(!html.classList.contains('donker'));
         clearTimeout(overgang);
         overgang = setTimeout(() => html.classList.remove('thema-overgang'), 400);
-    });
+    }));
 })();
 
 // Chip "meer informatie luchtopnamen": vloeiend open- en dichtklappen.
