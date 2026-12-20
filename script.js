@@ -568,3 +568,83 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 })();
+
+// ============================================================
+// Carrousels swipen met de vinger (touchscreens)
+// Het beeld volgt de vinger; loslaten na een korte veeg schuift naar
+// het vorige/volgende item via de bestaande pijlknoppen. Aan het begin
+// en eind geeft de carrousel wat weerstand. Verticaal scrollen blijft werken.
+// ============================================================
+(function () {
+    function maakSwipebaar(vlak, track, vorige, volgende) {
+        if (!vlak || !track || !vorige || !volgende) return;
+        vlak.style.touchAction = 'pan-y';
+
+        let startX = 0, startY = 0, dx = 0, basis = 0;
+        let richting = null;      // null = nog onbekend, 'x' = swipen, 'y' = scrollen
+        let opgeslagen = null;    // transform/transition van voor het slepen
+
+        vlak.addEventListener('touchstart', e => {
+            if (e.touches.length !== 1) { richting = 'y'; return; }
+            startX = e.touches[0].clientX;
+            startY = e.touches[0].clientY;
+            dx = 0;
+            richting = null;
+            opgeslagen = null;
+        }, { passive: true });
+
+        vlak.addEventListener('touchmove', e => {
+            if (richting === 'y' || e.touches.length !== 1) return;
+            const x = e.touches[0].clientX - startX;
+            const y = e.touches[0].clientY - startY;
+            if (richting === null) {
+                if (Math.abs(x) < 8 && Math.abs(y) < 8) return;
+                richting = Math.abs(x) > Math.abs(y) ? 'x' : 'y';
+                if (richting === 'y') return;
+                opgeslagen = { transform: track.style.transform, transition: track.style.transition };
+                basis = new DOMMatrixReadOnly(getComputedStyle(track).transform).m41;
+                track.style.transition = 'none';
+            }
+            dx = x;
+            // weerstand als er geen vorig/volgend item is
+            const randLinks = dx > 0 && vorige.disabled;
+            const randRechts = dx < 0 && volgende.disabled;
+            const verschuiving = (randLinks || randRechts) ? dx * 0.3 : dx;
+            track.style.transform = `translateX(${basis + verschuiving}px)`;
+        }, { passive: true });
+
+        function einde() {
+            if (richting !== 'x' || !opgeslagen) { richting = null; return; }
+            richting = null;
+            const drempel = Math.min(60, vlak.clientWidth * 0.15);
+            const knop = dx < -drempel ? volgende : dx > drempel ? vorige : null;
+            // eerst de oude stand terugzetten (met animatie), dan eventueel doorschuiven
+            track.style.transition = 'transform 0.4s cubic-bezier(0.2, 0.8, 0.25, 1)';
+            track.style.transform = opgeslagen.transform;
+            if (knop && !knop.disabled) knop.click();
+            opgeslagen = null;
+        }
+        vlak.addEventListener('touchend', einde);
+        vlak.addEventListener('touchcancel', einde);
+    }
+
+    const project = document.querySelector('.projecten-carousel');
+    if (project) {
+        maakSwipebaar(
+            project.querySelector('.carousel-container'),
+            project.querySelector('.carousel-track'),
+            project.querySelector('.carousel-btn.prev'),
+            project.querySelector('.carousel-btn.next')
+        );
+    }
+
+    document.querySelectorAll('.photo-carousel').forEach(carrousel => {
+        const root = carrousel.closest('.photo-services, .photo-service-section') || carrousel;
+        maakSwipebaar(
+            carrousel,
+            carrousel.querySelector('.photo-carousel-track'),
+            root.querySelector('.photo-carousel-btn.prev'),
+            root.querySelector('.photo-carousel-btn.next')
+        );
+    });
+})();
