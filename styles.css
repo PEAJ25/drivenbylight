@@ -4249,3 +4249,20 @@ html.donker .header--gescrold .nav {
         overflow-y: auto;
     }
 }
+
+/* =========================================================
+   COOKIEMELDING: tekst even groot als de tekst over luchtopnamen
+   (.service-info-tekst): 20.4px/32.64px, op mobiel 15.3px/24px
+   ========================================================= */
+.cookie-notice .cookie-text {
+    font-size: 20.4px !important;
+    line-height: 32.64px !important;
+    font-weight: 500 !important;
+}
+
+@media (max-width: 414px) {
+    .cookie-notice .cookie-text {
+        font-size: 15.3px !important;
+        line-height: 24px !important;
+    }
+}
