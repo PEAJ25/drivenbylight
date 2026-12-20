@@ -4191,3 +4191,17 @@ html.donker .header--gescrold .nav {
         margin-left: -120px; /* gap 160px - 120px = einde 40px voor de schermrand */
     }
 }
+
+/* =========================================================
+   HERO — desktop (vanaf 1200px): video verder omlaag, zodat het
+   menu niet door de hoofden gaat. Alleen het beeld verschuift; de
+   hero zelf blijft even hoog. De videobreedte groeit automatisch
+   mee (zie --hero-verschuiving), dus bovenaan komt geen rand.
+   ========================================================= */
+@media (min-width: 1200px) {
+    .hero {
+        /* minimaal menu + 48px; op hele brede schermen (video hoger dan
+           de hero) groeit het mee, zodat de hoofden op dezelfde hoogte blijven */
+        --hero-verschuiving: max(calc(var(--menu-boven) + var(--menu-hoogte) + 48px), calc(18.28vw - 202px));
+    }
+}
