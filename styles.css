@@ -4159,3 +4159,35 @@ html.donker .header--gescrold .nav {
         height: 100% !important;
     }
 }
+
+/* =========================================================
+   LOGO'S (MERKEN) — tablet en desktop: tot het laatste logo
+   (Essense) kunnen scrollen. De balk loopt rechts door tot de
+   schermrand; aan het eind blijft er ruimte zodat het laatste
+   logo helemaal in beeld komt. Tot 810px (balk onder de kop)
+   mag de balk niet breder worden dan het scherm.
+   ========================================================= */
+@media (min-width: 415px) {
+    .clients .clients-grid {
+        min-width: 0 !important;
+    }
+
+    .clients .clients-grid::after {
+        content: '';
+        flex: 0 0 64px; /* + gap 160px = einde 40px voor de schermrand */
+    }
+}
+
+@media (min-width: 415px) and (max-width: 810px) {
+    .clients .clients-grid {
+        width: calc(100% + 16px) !important;
+        max-width: none !important;
+        margin-right: -16px !important;
+        padding: 0 !important;
+    }
+
+    .clients .clients-grid::after {
+        flex-basis: 0;
+        margin-left: -120px; /* gap 160px - 120px = einde 40px voor de schermrand */
+    }
+}
