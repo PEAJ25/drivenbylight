@@ -4215,3 +4215,17 @@ html.donker .header--gescrold .nav {
         font-size: 18px !important;
     }
 }
+
+/* =========================================================
+   PRIMAIRE KNOPPEN — overal gelijk: 64px hoog, 16px padding
+   boven en onder (cookiemelding en contact, alle schermen).
+   Padding links/rechts blijft zoals per scherm ingesteld.
+   ========================================================= */
+.cookie-notice .cookie-accept-btn,
+.contact .contact-btn {
+    height: 64px !important;
+    min-height: 64px !important;
+    padding-top: 16px !important;
+    padding-bottom: 16px !important;
+    box-sizing: border-box !important;
+}
