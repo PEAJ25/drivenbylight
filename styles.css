@@ -4268,3 +4268,27 @@ html.donker .header--gescrold .nav {
         line-height: 24px !important;
     }
 }
+
+/* =========================================================
+   LINKS — overal dezelfde onderstreping: lijn van 1px, 6px onder
+   de tekst, met de footer-animatie bij hover/focus.
+   Geldt voor footerlinks, de link in de cookiemelding en de links
+   op de tekstpagina's (privacy, cookies).
+   ========================================================= */
+a::after {
+    height: 1px;
+}
+
+.footer .footer-link::after,
+.cookie-notice .cookie-link::after,
+.tekstpagina a::after {
+    height: 1px !important;
+    bottom: -7px !important; /* lijn begint 6px onder de tekst */
+    width: 100% !important;
+    left: 0 !important;
+    clip-path: inset(0 0 0 0);
+}
+
+.tekstpagina a {
+    position: relative;
+}
