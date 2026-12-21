@@ -4303,3 +4303,22 @@ a::after {
     min-width: 64px !important;
     min-height: 64px !important;
 }
+
+/* =========================================================
+   DONKERE MODUS: sluitknop (privacy/cookies) bij hover/focus een
+   lichte cirkel met donker kruisje. De algemene regel
+   'html.donker a:hover' maakte het kruisje anders wit op wit.
+   ========================================================= */
+html.donker .tekstpagina-sluit:hover,
+html.donker .tekstpagina-sluit:focus-visible {
+    background-color: #F8F9FA;
+    border-color: #F8F9FA;
+    color: #111418 !important;
+}
+
+@media (hover: none) and (max-width: 414px) {
+    html.donker .tekstpagina-sluit:hover {
+        background-color: transparent;
+        color: #F8F9FA !important;
+    }
+}
