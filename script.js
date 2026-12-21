@@ -586,13 +586,23 @@ document.addEventListener('DOMContentLoaded', function() {
 // en eind geeft de carrousel wat weerstand. Verticaal scrollen blijft werken.
 // ============================================================
 (function () {
+    // uitloop na loslaten: snel weg, zacht tot stilstand (geen trage start)
+    const UITLOOP = 'cubic-bezier(0.22, 0.61, 0.36, 1)';
+
     function maakSwipebaar(vlak, track, vorige, volgende) {
         if (!vlak || !track || !vorige || !volgende) return;
         vlak.style.touchAction = 'pan-y';
 
         let startX = 0, startY = 0, dx = 0, basis = 0;
         let richting = null;      // null = nog onbekend, 'x' = swipen, 'y' = scrollen
-        let opgeslagen = null;    // transform/transition van voor het slepen
+        let opgeslagen = null;    // transform van voor het slepen
+        let punten = [];          // laatste vingerposities voor de veegsnelheid
+        let frame = 0, volgendeX = null;
+
+        function teken() {
+            frame = 0;
+            if (volgendeX !== null) track.style.transform = `translate3d(${volgendeX}px, 0, 0)`;
+        }
 
         vlak.addEventListener('touchstart', e => {
             if (e.touches.length !== 1) { richting = 'y'; return; }
@@ -601,6 +611,7 @@ document.addEventListener('DOMContentLoaded', function() {
             dx = 0;
             richting = null;
             opgeslagen = null;
+            punten = [{ x: startX, t: e.timeStamp }];
         }, { passive: true });
 
         vlak.addEventListener('touchmove', e => {
@@ -611,27 +622,58 @@ document.addEventListener('DOMContentLoaded', function() {
                 if (Math.abs(x) < 8 && Math.abs(y) < 8) return;
                 richting = Math.abs(x) > Math.abs(y) ? 'x' : 'y';
                 if (richting === 'y') return;
-                opgeslagen = { transform: track.style.transform, transition: track.style.transition };
+                // een lopende animatie stoppen op de plek waar hij nu is
                 basis = new DOMMatrixReadOnly(getComputedStyle(track).transform).m41;
+                opgeslagen = { transform: track.style.transform };
                 track.style.transition = 'none';
+                track.style.willChange = 'transform';
+                startX += x; // vanaf hier volgen, zonder sprong
             }
-            dx = x;
+            dx = e.touches[0].clientX - startX;
+            punten.push({ x: e.touches[0].clientX, t: e.timeStamp });
+            if (punten.length > 5) punten.shift();
             // weerstand als er geen vorig/volgend item is
-            const randLinks = dx > 0 && vorige.disabled;
-            const randRechts = dx < 0 && volgende.disabled;
-            const verschuiving = (randLinks || randRechts) ? dx * 0.3 : dx;
-            track.style.transform = `translateX(${basis + verschuiving}px)`;
+            const rand = (dx > 0 && vorige.disabled) || (dx < 0 && volgende.disabled);
+            volgendeX = basis + (rand ? dx * 0.3 : dx);
+            if (!frame) frame = requestAnimationFrame(teken);
         }, { passive: true });
 
         function einde() {
             if (richting !== 'x' || !opgeslagen) { richting = null; return; }
             richting = null;
+            if (frame) { cancelAnimationFrame(frame); frame = 0; teken(); }
+            volgendeX = null;
+
+            // snelheid van de laatste beweging (px per ms)
+            const a = punten[0], b = punten[punten.length - 1];
+            const snelheid = b && a && b.t > a.t ? (b.x - a.x) / (b.t - a.t) : 0;
             const drempel = Math.min(60, vlak.clientWidth * 0.15);
-            const knop = dx < -drempel ? volgende : dx > drempel ? vorige : null;
-            // eerst de oude stand terugzetten (met animatie), dan eventueel doorschuiven
-            track.style.transition = 'transform 0.4s cubic-bezier(0.2, 0.8, 0.25, 1)';
-            track.style.transform = opgeslagen.transform;
-            if (knop && !knop.disabled) knop.click();
+            let knop = null;
+            if (dx < -drempel || snelheid < -0.3) knop = volgende;
+            else if (dx > drempel || snelheid > 0.3) knop = vorige;
+            // niet doorschuiven als de vinger de andere kant op ging
+            if (knop === volgende && dx > 0) knop = null;
+            if (knop === vorige && dx < 0) knop = null;
+
+            const m41 = () => new DOMMatrixReadOnly(getComputedStyle(track).transform).m41;
+            const huidig = m41();
+            if (knop && !knop.disabled) {
+                knop.click(); // zet de nieuwe eindpositie (% of vw)
+            } else {
+                track.style.transform = opgeslagen.transform;
+            }
+            const eindTransform = track.style.transform;
+            // eindpositie in px meten, dan vanaf de vingerpositie daarheen animeren
+            track.style.transition = 'none';
+            const doel = m41();
+            track.style.transform = `translate3d(${huidig}px, 0, 0)`;
+            void track.offsetWidth;
+            // duur hangt af van de resterende afstand en de veegsnelheid
+            const v = Math.max(Math.abs(snelheid), 0.8);
+            const duur = Math.round(Math.min(550, Math.max(250, Math.abs(doel - huidig) / v * 1.6)));
+            track.style.transition = `transform ${duur}ms ${UITLOOP}`;
+            track.style.transform = eindTransform;
+            setTimeout(() => { track.style.willChange = ''; }, duur + 50);
             opgeslagen = null;
         }
         vlak.addEventListener('touchend', einde);
