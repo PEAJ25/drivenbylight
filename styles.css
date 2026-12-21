@@ -4322,3 +4322,9 @@ html.donker .tekstpagina-sluit:focus-visible {
         color: #F8F9FA !important;
     }
 }
+
+/* Social media-knoppen: icoon 32px (half zo groot als de knop van 64px) */
+.social-icons-wrapper .social-link .social-icon {
+    width: 32px !important;
+    height: 32px !important;
+}
