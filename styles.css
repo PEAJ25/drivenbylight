@@ -4292,3 +4292,14 @@ a::after {
 .tekstpagina a {
     position: relative;
 }
+
+/* =========================================================
+   SOCIAL MEDIA-KNOPPEN: 64px, even hoog als de primaire knoppen
+   (rond, dus ook 64px breed; icoon blijft 40px)
+   ========================================================= */
+.social-icons-wrapper .social-link {
+    width: 64px !important;
+    height: 64px !important;
+    min-width: 64px !important;
+    min-height: 64px !important;
+}
