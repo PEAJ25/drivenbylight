@@ -3052,10 +3052,12 @@ html {
 
 /* =========================================================
    CHEVRON-KNOPPEN: snelle, subtiele fade bij hover
-   (projecten-carrousel, foto/video-services-carrousels, play-knop)
+   (projecten-carrousel, foto/video-services-carrousels, play-knop,
+   chevron onder de hero)
    ========================================================= */
 .projecten-carousel .carousel-btn,
 .photo-carousel-btn,
+.scroll-arrow-link,
 .video-play-btn {
     transition: background-color 0.18s ease-out,
                 border-color 0.18s ease-out,
@@ -3067,7 +3069,8 @@ html {
     transform: none !important;
 }
 
-.photo-carousel-arrow {
+.photo-carousel-arrow,
+.scroll-arrow-icon {
     transition: filter 0.18s ease-out !important;
 }
 
@@ -3075,7 +3078,9 @@ html {
     .projecten-carousel .carousel-btn,
     .photo-carousel-btn,
     .video-play-btn,
-    .photo-carousel-arrow {
+    .photo-carousel-arrow,
+    .scroll-arrow-link,
+    .scroll-arrow-icon {
         transition: none !important;
     }
 }
@@ -4344,4 +4349,16 @@ html.donker .tekstpagina-sluit:focus-visible {
         font-size: 24px !important;
         line-height: 32px !important;
     }
+}
+
+/* Donkere modus: chevron onder de hero wordt donker op de lichte hovercirkel */
+html.donker .scroll-arrow-link:hover,
+html.donker .scroll-arrow-link:focus-visible {
+    background-color: #F8F9FA;
+}
+
+html.donker .scroll-arrow-link:hover .scroll-arrow-icon,
+html.donker .scroll-arrow-link:focus-visible .scroll-arrow-icon {
+    /* zelfde filterreeks als zonder hover, anders kan de kleur niet faden */
+    filter: invert(1) grayscale(1) brightness(0) !important;
 }
