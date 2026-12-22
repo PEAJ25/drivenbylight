@@ -3305,9 +3305,9 @@ html {
     font-weight: 400 !important;
 }
 
-/* Cookiemelding: 48px ruimte rondom de inhoud (alle schermen) */
+/* Cookiemelding: 40px boven/onder, 48px links/rechts (mobiel: zie verderop) */
 .cookie-notice {
-    padding: 48px !important;
+    padding: 40px var(--spacing-xl) !important;
 }
 
 /* =========================================================
@@ -4235,8 +4235,8 @@ html.donker .header--gescrold .nav {
         width: auto !important;
         max-width: none !important;
         transform: none !important;
-        padding-top: 40px !important;
-        padding-bottom: 40px !important;
+        padding-top: var(--spacing-lg) !important;
+        padding-bottom: var(--spacing-lg) !important;
         padding-left: 24px !important;
         padding-right: 24px !important;
         /* kleine schermen: nooit hoger dan het scherm, dan scrollt de melding */
@@ -4504,4 +4504,9 @@ html.donker .scroll-arrow-link:focus-visible .scroll-arrow-icon {
         max-width: none !important;
         width: 100% !important;
     }
+}
+
+/* Cookiemelding: 16px tussen titel en tekst (24px gap - 8px, alle schermen) */
+.cookie-notice .cookie-title {
+    margin-bottom: calc(-1 * var(--spacing-xs)) !important;
 }
