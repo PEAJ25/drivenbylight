@@ -4510,3 +4510,52 @@ html.donker .scroll-arrow-link:focus-visible .scroll-arrow-icon {
 .cookie-notice .cookie-title {
     margin-bottom: calc(-1 * var(--spacing-xs)) !important;
 }
+
+/* Uitklapmenu: lange streep tussen "contact" en de taalkeuze (EN/NL) */
+.nav-menu--active .nav-taal::before {
+    content: '—';
+    content: '—' / ''; /* niet voorlezen door schermlezers */
+    display: block;
+    margin-bottom: var(--spacing-lg); /* zelfde ruimte als erboven */
+    text-align: center;
+    font-family: var(--font-sans);
+    font-size: 24px;
+    line-height: 32px;
+    font-weight: 400;
+    color: var(--color-primary);
+}
+
+/* Lage schermen: minder ruimte, zodat het hele menu in beeld past */
+@media (max-height: 640px) {
+    .nav-menu--active li:not(:last-child),
+    .nav-menu--active .nav-taal::before {
+        margin-bottom: var(--spacing-xs);
+    }
+
+    .nav-menu--active .nav-thema {
+        margin-top: var(--spacing-xs);
+    }
+}
+
+/* =========================================================
+   PROJECTEN-CARROUSEL: navigatie blijft zichtbaar tijdens het schuiven.
+   Safari (iPhone/iPad) zet de schuivende foto's op een eigen grafische
+   laag, die over de pijlen en paginering heen kan vallen. De foto's
+   vormen daarom een afgesloten geheel en de navigatie krijgt een
+   eigen laag daarboven.
+   ========================================================= */
+.projecten-carousel .carousel-container {
+    z-index: 0;
+    isolation: isolate;
+}
+
+.projecten-carousel .carousel-controls,
+.projecten-carousel .carousel-pagination {
+    z-index: 100 !important;
+    transform: translate3d(0, 0, 1px) !important;
+    will-change: transform;
+}
+
+.projecten-carousel .carousel-pagination {
+    pointer-events: none; /* mag de pijlen niet afdekken */
+}
