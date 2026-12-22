@@ -1618,8 +1618,8 @@ a:hover::after {
 
 /* Responsive Design */
 
-/* Small Mobile (414px and up) */
-@media (max-width: 414px) {
+/* Small Mobile (640px and up) */
+@media (max-width: 640px) {
     .hero {
         height: 414px !important;
     }
@@ -1935,8 +1935,8 @@ a:hover::after {
     padding-bottom: 80px !important;
   }
 }
-/* ---------- Mobile (≤ 414px) ---------- */
-@media (max-width: 414px) {
+/* ---------- Mobile (≤ 640px) ---------- */
+@media (max-width: 640px) {
 
   /* Ensure no horizontal overflow */
   html, body {
@@ -2289,7 +2289,7 @@ a:hover::after {
    Pixel-perfect 414px
    ========================= */
 
-@media (max-width: 414px) {
+@media (max-width: 640px) {
 
   /* Hele sectie */
   .photo-service-section {
@@ -2401,7 +2401,7 @@ a:hover::after {
    PHOTO SERVICES — MOBILE
    Pixel-perfect 414px Design
    ============================= */
-@media (max-width: 414px) {
+@media (max-width: 640px) {
 
   /* container */
   .photo-service-section {
@@ -2551,7 +2551,7 @@ a:hover::after {
    PROJECTEN — MOBILE
    ========================= */
 
-@media (max-width: 414px) {
+@media (max-width: 640px) {
   .projecten-carousel {
     height: 896px !important;
   }
@@ -2742,7 +2742,7 @@ a:hover::after {
 }
 
 /* LET OP: de twee 'PHOTO SERVICES — MOBILE'-blokken hierboven waren nooit afgesloten,
-   waardoor alles erna alleen op schermen tot 414px geldt. Deze accolades sluiten ze
+   waardoor alles erna alleen op schermen tot 640px geldt. Deze accolades sluiten ze
    expliciet af zonder dat gedrag te veranderen. */
 }
 }
@@ -2782,8 +2782,8 @@ a:hover::after {
     }
 }
 
-/* Mobiel tot 414px: pijlen 152px, balk 78px boven de onderkant */
-@media (max-width: 414px) {
+/* Mobiel tot 640px: pijlen 152px, balk 78px boven de onderkant */
+@media (max-width: 640px) {
     .photo-services .photo-carousel-controls,
     .photo-service-section .photo-carousel-controls {
         bottom: 152px !important;
@@ -2878,7 +2878,7 @@ html {
    TEKSTBLOKKEN MOBIEL: overal 80px ruimte boven de titel en
    onder de alinea (projecten, video services, photo services, contact)
    ========================================================= */
-@media (max-width: 414px) {
+@media (max-width: 640px) {
     :root {
         --tekstblok-ruimte: 80px;
         --tekstblok-zijkant: 24px; /* zelfde als het menu */
@@ -3019,17 +3019,6 @@ html {
     outline: none;
 }
 
-/* Tijdens afspelen: pauzeknop alleen tonen bij hover (muis) */
-@media (hover: hover) {
-    .video-klik.is-playing .video-play-btn {
-        opacity: 0;
-    }
-    .video-klik.is-playing:hover .video-play-btn,
-    .video-klik.is-playing .video-play-btn:focus-visible {
-        opacity: 1;
-    }
-}
-
 /* Carrousel mag niet zelf opzij scrollen (bv. door focus op de play-knop) */
 .projecten-carousel .carousel-container {
     overflow: hidden;
@@ -3129,13 +3118,13 @@ html {
 }
 
 /* =========================================================
-   TABLET EN LAPTOP (415px – 1919px): VIDEO- EN PHOTO SERVICES-CARROUSELS
+   TABLET EN LAPTOP (641px – 1919px): VIDEO- EN PHOTO SERVICES-CARROUSELS
    (pas vanaf 1920px is er genoeg ruimte voor pijlen en paginering naast elkaar)
    Pijlen op dezelfde hoogte als in de projecten-carrousel
    (160px boven de onderkant), de paginering er netjes onder,
    links uitgelijnd met de pijlen.
    ========================================================= */
-@media (min-width: 415px) and (max-width: 1919px) {
+@media (min-width: 641px) and (max-width: 1919px) {
     .photo-services .photo-carousel-controls,
     .photo-service-section .photo-carousel-controls {
         bottom: 160px !important;
@@ -3155,7 +3144,7 @@ html {
 }
 
 /* Smallere tablets: iets dichter bij de rand, zoals de projecten-carrousel */
-@media (min-width: 415px) and (max-width: 810px) {
+@media (min-width: 641px) and (max-width: 810px) {
     .photo-services .photo-carousel-controls,
     .photo-service-section .photo-carousel-controls,
     .photo-services .photo-carousel-progress,
@@ -3218,7 +3207,7 @@ html {
     height: 100% !important;
 }
 
-@media (max-width: 414px) {
+@media (max-width: 640px) {
     .hero {
         height: calc(414px + var(--menu-boven) + var(--menu-hoogte)) !important;
     }
@@ -3232,7 +3221,7 @@ html {
     --hero-zoom: 1.3;
     --hero-verschuiving: calc((var(--menu-boven) + var(--menu-hoogte)) / 2);
 }
-@media (max-width: 414px) {
+@media (max-width: 640px) {
     .hero {
         --hero-h: calc(414px + var(--menu-boven) + var(--menu-hoogte));
         --hero-zoom: 1.1;
@@ -3267,7 +3256,7 @@ html {
     filter: none !important;
 }
 
-@media (hover: none) and (max-width: 414px) {
+@media (hover: none) and (max-width: 640px) {
     .projecten-carousel .carousel-btn:hover,
     .photo-carousel-btn:hover,
     .video-play-btn:hover {
@@ -3325,7 +3314,7 @@ html {
    LOGO'S (MERKEN) — MOBIEL: balk loopt door tot de linker- en
    rechterrand van het scherm; het eerste logo begint op dezelfde plek.
    ========================================================= */
-@media (max-width: 414px) {
+@media (max-width: 640px) {
     .clients .clients-grid {
         /* 16px = padding van .container: balk loopt links én rechts tot de rand */
         width: calc(100% + 32px) !important;
@@ -3356,7 +3345,7 @@ html {
     display: none;
 }
 
-@media (max-width: 414px) {
+@media (max-width: 640px) {
     .footer .footer-telefoon {
         display: inline !important;
     }
@@ -3411,7 +3400,7 @@ html {
     color: var(--color-white);
 }
 
-@media (hover: none) and (max-width: 414px) {
+@media (hover: none) and (max-width: 640px) {
     .tekstpagina-sluit:hover {
         background-color: transparent;
         color: var(--color-primary);
@@ -3493,7 +3482,7 @@ html {
     line-height: 38.4px !important;
 }
 
-@media (max-width: 414px) {
+@media (max-width: 640px) {
     .pagina-tekst .tekstpagina p {
         font-size: 18px !important;
         line-height: 24px !important;
@@ -3541,7 +3530,7 @@ html {
     }
 }
 
-@media (hover: hover), (min-width: 415px) {
+@media (hover: hover), (min-width: 641px) {
     .footer-link:hover::after,
     .footer-link:focus-visible::after {
         animation: footerLijnOpnieuw 0.8s both;
@@ -3630,7 +3619,7 @@ main {
     clip-path: inset(0 0 0 0);
 }
 
-@media (hover: hover), (min-width: 415px) {
+@media (hover: hover), (min-width: 641px) {
     .tekstpagina a:hover::after,
     .tekstpagina a:focus-visible::after {
         animation: footerLijnOpnieuw 0.8s both;
@@ -3644,7 +3633,7 @@ main {
     }
 }
 
-@media (max-width: 414px) {
+@media (max-width: 640px) {
     .tekstpagina-gegevens {
         font-size: 18px;
         line-height: 24px;
@@ -3675,7 +3664,7 @@ main {
 }
 
 /* Footer mobiel: het lange streepje op een eigen regel */
-@media (max-width: 414px) {
+@media (max-width: 640px) {
     .footer .footer-streep {
         display: block; /* spatie ervoor valt vanzelf weg */
     }
@@ -3690,7 +3679,7 @@ main {
    "gevel restauratie" (16px vanaf de rand) en altijd passend.
    Te brede titels worden in script.js kleiner gemaakt.
    ========================================================= */
-@media (max-width: 414px) {
+@media (max-width: 640px) {
     .projecten-carousel .project-content {
         left: 16px !important;
         right: 16px !important;
@@ -3780,7 +3769,7 @@ main {
     display: none;
 }
 
-@media (min-width: 415px) {
+@media (min-width: 641px) {
     .nav-menu .nav-thema {
         display: none !important;
     }
@@ -3881,7 +3870,7 @@ html.donker .header--gescrold .nav {
 }
 
 /* Mobiel: eerste alinea (projecten) staat er meteen, zonder in te faden */
-@media (max-width: 414px) {
+@media (max-width: 640px) {
     .projecten-header.fade-in {
         opacity: 1 !important;
         transform: none !important;
@@ -3995,7 +3984,7 @@ html.donker .header--gescrold .nav {
     outline-offset: 4px;
 }
 
-@media (hover: hover), (min-width: 415px) {
+@media (hover: hover), (min-width: 641px) {
     .service-chip:hover {
         background-color: var(--color-primary);
         color: var(--color-white);
@@ -4008,7 +3997,7 @@ html.donker .header--gescrold .nav {
     font-size: 20.4px !important;
 }
 
-@media (max-width: 414px) {
+@media (max-width: 640px) {
     .service-info .service-info-tekst {
         font-size: 15.3px !important;
     }
@@ -4044,7 +4033,7 @@ html.donker .header--gescrold .nav {
     clip-path: inset(0 0 0 0);
 }
 
-@media (hover: hover), (min-width: 415px) {
+@media (hover: hover), (min-width: 641px) {
     .cookie-notice .cookie-link:hover::after,
     .cookie-notice .cookie-link:focus-visible::after {
         animation: footerLijnOpnieuw 0.8s both;
@@ -4056,7 +4045,7 @@ html.donker .header--gescrold .nav {
    eigen beeld (rechts dezelfde marge als links). Te brede woorden
    maakt script.js kleiner, zoals op mobiel.
    ========================================================= */
-@media (min-width: 415px) and (max-width: 810px) {
+@media (min-width: 641px) and (max-width: 810px) {
     .projecten-carousel .project-content {
         max-width: min(600px, calc(100% - 160px)) !important;
     }
@@ -4101,7 +4090,7 @@ html.donker .header--gescrold .nav {
     outline-offset: 3px;
 }
 
-@media (hover: hover), (min-width: 415px) {
+@media (hover: hover), (min-width: 641px) {
     .hero .hero-pauze:hover {
         opacity: 1;
         background-color: #001427;
@@ -4172,7 +4161,7 @@ html.donker .header--gescrold .nav {
    logo helemaal in beeld komt. Tot 810px (balk onder de kop)
    mag de balk niet breder worden dan het scherm.
    ========================================================= */
-@media (min-width: 415px) {
+@media (min-width: 641px) {
     .clients .clients-grid {
         min-width: 0 !important;
     }
@@ -4183,7 +4172,7 @@ html.donker .header--gescrold .nav {
     }
 }
 
-@media (min-width: 415px) and (max-width: 810px) {
+@media (min-width: 641px) and (max-width: 810px) {
     .clients .clients-grid {
         width: calc(100% + 16px) !important;
         max-width: none !important;
@@ -4215,7 +4204,7 @@ html.donker .header--gescrold .nav {
    COOKIEMELDING — mobiel: knoptekst even groot als de andere
    primaire knoppen (contactknoppen: 18px)
    ========================================================= */
-@media (max-width: 414px) {
+@media (max-width: 640px) {
     .cookie-notice .cookie-accept-btn {
         font-size: 18px !important;
     }
@@ -4239,7 +4228,7 @@ html.donker .header--gescrold .nav {
    COOKIEMELDING — mobiel: links en rechts dezelfde ruimte als
    het menu (24px); padding 40px boven/onder en 24px links/rechts.
    ========================================================= */
-@media (max-width: 414px) {
+@media (max-width: 640px) {
     .cookie-notice {
         left: 24px !important;
         right: 24px !important;
@@ -4267,7 +4256,7 @@ html.donker .header--gescrold .nav {
     font-weight: 500 !important;
 }
 
-@media (max-width: 414px) {
+@media (max-width: 640px) {
     .cookie-notice .cookie-text {
         font-size: 15.3px !important;
         line-height: 24px !important;
@@ -4321,7 +4310,7 @@ html.donker .tekstpagina-sluit:focus-visible {
     color: #111418 !important;
 }
 
-@media (hover: none) and (max-width: 414px) {
+@media (hover: none) and (max-width: 640px) {
     html.donker .tekstpagina-sluit:hover {
         background-color: transparent;
         color: #F8F9FA !important;
@@ -4343,7 +4332,7 @@ html.donker .tekstpagina-sluit:focus-visible {
    MENU — mobiel: menuknoppen even groot als het kopje MERKEN
    (24px, regelhoogte 32px)
    ========================================================= */
-@media (max-width: 414px) {
+@media (max-width: 640px) {
     .nav-menu.nav-menu--active a,
     .nav-menu a {
         font-size: 24px !important;
@@ -4361,4 +4350,158 @@ html.donker .scroll-arrow-link:hover .scroll-arrow-icon,
 html.donker .scroll-arrow-link:focus-visible .scroll-arrow-icon {
     /* zelfde filterreeks als zonder hover, anders kan de kleur niet faden */
     filter: invert(1) grayscale(1) brightness(0) !important;
+}
+
+/* =========================================================
+   PROJECTEN — MOBIEL: videothumbnail in 16:9. Titel en thumbnail
+   beginnen op dezelfde lijn als de kop "projecten" (24px).
+   ========================================================= */
+@media (max-width: 640px) {
+    .projecten-carousel .project-content {
+        left: var(--tekstblok-zijkant) !important;
+        right: var(--tekstblok-zijkant) !important;
+    }
+
+    .projecten-carousel .projecten-video-background {
+        width: calc(100% - 2 * var(--tekstblok-zijkant)) !important;
+        height: auto !important;
+        aspect-ratio: 16 / 9;
+    }
+
+    .projecten-carousel .projecten-video {
+        left: 0 !important;
+        width: 100% !important;
+        height: 100% !important;
+    }
+}
+
+/* Grote telefoons (tabletindeling): thumbnail past binnen het scherm,
+   titel begint op de lijn van de kop "projecten" (64px) */
+@media (min-width: 641px) and (max-width: 767px) {
+    .projecten-carousel .project-content {
+        left: 64px !important;
+        max-width: calc(100% - 128px) !important;
+    }
+
+    .projecten-carousel .projecten-video-background {
+        width: min(640px, calc(100% - 48px)) !important;
+        height: auto !important;
+        aspect-ratio: 16 / 9;
+    }
+
+    .projecten-carousel .projecten-video {
+        width: 100% !important;
+        height: 100% !important;
+    }
+}
+
+/* =========================================================
+   PROJECTEN — MOBIEL: 40px tussen titel, thumbnail en navigatie.
+   Alles is vanaf de onderkant geplaatst, zodat de ruimte gelijk
+   blijft bij titels van een, twee of drie regels.
+   De achtergrondfoto is zo hoog als de inhoud, met 48px erboven en
+   eronder. --titel-hoogte (de hoogste titel) komt uit script.js, zodat
+   de carrousel bij elk project even hoog is.
+   ========================================================= */
+@media (max-width: 767px) {
+    .projecten-carousel {
+        --project-ruimte: 40px;
+        --project-padding: var(--spacing-xl);  /* 48px */
+        --navigatie-hoogte: 156px;  /* pijlen + paginering */
+        --navigatie-top: calc(var(--project-padding) + var(--navigatie-hoogte));
+        --thumb-breedte: calc(100vw - 48px);
+        --thumb-onder: calc(var(--navigatie-top) + var(--project-ruimte));
+        --project-hoogte: calc(var(--thumb-onder) + var(--thumb-breedte) * 9 / 16
+            + var(--project-ruimte) + var(--titel-hoogte, 192px) + var(--project-padding));
+        height: var(--project-hoogte) !important;
+    }
+
+    .projecten {
+        height: auto !important;
+    }
+
+    .projecten-carousel .carousel-controls {
+        bottom: calc(var(--navigatie-top) - 64px) !important; /* knoppen zijn 64px hoog */
+    }
+
+    .projecten-carousel .carousel-pagination {
+        bottom: calc(var(--project-padding) - 160px) !important; /* heeft zelf 160px padding onder */
+    }
+
+    .projecten-carousel .projecten-video-background {
+        top: auto !important;
+        bottom: var(--thumb-onder) !important;
+        transform: translateX(-50%) !important;
+    }
+
+    .projecten-carousel .project-content {
+        top: auto !important;
+        bottom: calc(var(--thumb-onder) + var(--thumb-breedte) * 9 / 16 + var(--project-ruimte)) !important;
+        transform: none !important;
+    }
+
+    .projecten-carousel .project-content h3 {
+        margin-bottom: 0 !important;
+        transform: none !important;
+    }
+}
+
+@media (min-width: 641px) and (max-width: 767px) {
+    .projecten-carousel {
+        --navigatie-hoogte: 224px;  /* hier staat de paginering bovenaan */
+        --thumb-breedte: min(640px, calc(100vw - 48px));
+    }
+
+    .projecten-carousel .carousel-controls,
+    .projecten-carousel .carousel-pagination {
+        bottom: var(--project-padding) !important;
+    }
+}
+
+/* =========================================================
+   PROJECTVIDEO'S: pauzeknop fadet weg tijdens het afspelen
+   (alle schermen). Tik op de video of beweeg de muis en hij komt
+   even terug; script.js zet daarvoor de class .toon-knop.
+   ========================================================= */
+.video-klik.is-playing:not(.toon-knop) .video-play-btn:not(:focus-visible) {
+    opacity: 0 !important;
+    pointer-events: none; /* eerste tik toont de knop, tweede pauzeert */
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .video-klik.is-playing .video-play-btn {
+        transition: background-color 0.18s ease-out,
+                    border-color 0.18s ease-out,
+                    opacity 0.4s ease !important;
+    }
+}
+
+/* =========================================================
+   VIDEO- EN PHOTO SERVICES-CARROUSELS — MOBIEL: pijlen en paginering
+   beginnen op dezelfde lijn als de titel "photo services" (24px)
+   ========================================================= */
+@media (max-width: 640px) {
+    .photo-services .photo-carousel-controls,
+    .photo-service-section .photo-carousel-controls,
+    .photo-services .photo-carousel-progress,
+    .photo-service-section .photo-carousel-progress {
+        left: var(--tekstblok-zijkant) !important;
+        right: auto !important;
+    }
+
+    .photo-services .photo-carousel-progress,
+    .photo-service-section .photo-carousel-progress {
+        padding-left: 0 !important;
+        justify-content: flex-start !important;
+    }
+}
+
+/* Mobiel, bredere telefoons: tekstblokken over de volle breedte, zodat
+   alle titels links op dezelfde lijn (24px) blijven staan */
+@media (max-width: 640px) {
+    .photo-service-section .photo-service-content,
+    .contact .contact-description {
+        max-width: none !important;
+        width: 100% !important;
+    }
 }

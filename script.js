@@ -184,7 +184,7 @@ function setupFotoCarrousel(rootSelector, mobileBreakpoint) {
     render();
 }
 
-setupFotoCarrousel('.photo-services', 414);
+setupFotoCarrousel('.photo-services', 640);
 setupFotoCarrousel('.photo-service-section', 768);
 
 // Handle persistent active state for nav-menu links
@@ -253,19 +253,32 @@ document.addEventListener('DOMContentLoaded', function() {
             button.setAttribute('aria-label', ENGELS ? (player.playing ? 'Pause video' : 'Play video') : (player.playing ? 'Video pauzeren' : 'Video afspelen'));
         }
 
+        // Pauzeknop: even zichtbaar, daarna wegfaden tijdens het afspelen
+        let knopTimer;
+        function toonKnop() {
+            clearTimeout(knopTimer);
+            box.classList.add('toon-knop');
+            if (!player.playing || !box.classList.contains('is-loaded')) return;
+            knopTimer = setTimeout(() => box.classList.remove('toon-knop'), 1500);
+        }
+
         player.play = () => {
             players.forEach(other => { if (other !== player) other.pause(); });
             if (!player.loaded) {
                 // eerste keer: video laden en direct afspelen
                 const url = iframe.dataset.src.replace('autoplay=0', 'autoplay=1');
                 iframe.src = url + (url.includes('enablejsapi') ? '' : '&enablejsapi=1') + (url.includes('playsinline') ? '' : '&playsinline=1');
-                iframe.addEventListener('load', () => box.classList.add('is-loaded'), { once: true });
+                iframe.addEventListener('load', () => {
+                    box.classList.add('is-loaded');
+                    toonKnop();
+                }, { once: true });
                 player.loaded = true;
             } else {
                 sendCommand(iframe, 'playVideo');
             }
             player.playing = true;
             render();
+            toonKnop();
         };
 
         player.pause = () => {
@@ -273,11 +286,14 @@ document.addEventListener('DOMContentLoaded', function() {
             sendCommand(iframe, 'pauseVideo');
             player.playing = false;
             render();
+            toonKnop();
         };
 
         button.addEventListener('click', () => {
             player.playing ? player.pause() : player.play();
         });
+        box.addEventListener('click', e => { if (!button.contains(e.target)) toonKnop(); });
+        box.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') toonKnop(); });
 
         render();
     });
@@ -481,6 +497,10 @@ document.addEventListener('DOMContentLoaded', function() {
                 }
             }
         });
+
+        // hoogste titel doorgeven: bepaalt op mobiel de hoogte van de carrousel
+        const hoogste = Math.max(...titles.map(title => title.offsetHeight));
+        titles[0].closest('.projecten-carousel').style.setProperty('--titel-hoogte', hoogste + 'px');
     }
 
     fit();
