@@ -4620,18 +4620,23 @@ body:not(.pagina-tekst) .footer {
 }
 
 /* =========================================================
-   TOOLTIPS (tablet en desktop): social-media-knoppen en de
-   schakelaar voor donkere weergave. De naam bij de social media komt
+   TOOLTIPS (tablet en desktop): social-media-knoppen, de
+   schakelaar voor donkere weergave en de kruisknoppen (privacy, cookies
+   en het geopende uitklapmenu; tekst uit data-tip). De naam bij de social media komt
    uit aria-label, de tekst bij de schakelaar uit data-tip-licht en
    data-tip-donker in de HTML. Staan onder de knop, zodat ze op
    tablet niet over "blijf op de hoogte" vallen.
    ========================================================= */
 @media (min-width: 641px) {
-    .social-icons-wrapper .social-link {
+    .social-icons-wrapper .social-link,
+    .tekstpagina-kop .tekstpagina-sluit,
+    .nav-toggle {
         position: relative;
     }
 
     .social-icons-wrapper .social-link::before,
+    .tekstpagina-kop .tekstpagina-sluit::before,
+    .nav-toggle--active::before,
     .footer-thema .thema-schuif::before {
         content: attr(aria-label);
         position: absolute;
@@ -4656,6 +4661,12 @@ body:not(.pagina-tekst) .footer {
         transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s;
     }
 
+    .tekstpagina-kop .tekstpagina-sluit::before,
+    .nav-toggle--active::before {
+        content: attr(data-tip) !important;
+        display: block !important;
+    }
+
     .footer-thema .thema-schuif::before {
         content: attr(data-tip-licht);
     }
@@ -4666,6 +4677,9 @@ body:not(.pagina-tekst) .footer {
 
     .social-icons-wrapper .social-link:hover::before,
     .social-icons-wrapper .social-link:focus-visible::before,
+    .tekstpagina-kop .tekstpagina-sluit:hover::before,
+    .tekstpagina-kop .tekstpagina-sluit:focus-visible::before,
+    .nav-toggle--active:focus-visible::before,
     .footer-thema .thema-switch:hover .thema-schuif::before,
     .footer-thema .thema-switch:focus-visible .thema-schuif::before {
         opacity: 1;
@@ -4676,6 +4690,8 @@ body:not(.pagina-tekst) .footer {
 
 @media (min-width: 641px) and (prefers-reduced-motion: reduce) {
     .social-icons-wrapper .social-link::before,
+    .tekstpagina-kop .tekstpagina-sluit::before,
+    .nav-toggle--active::before,
     .footer-thema .thema-schuif::before {
         transform: translate(-50%, 0);
         transition: none;
@@ -4743,5 +4759,15 @@ body:not(.pagina-tekst) .footer {
 @media (min-width: 641px) and (max-width: 810px) {
     .service-info .service-info-tekst {
         padding-bottom: var(--spacing-2xl);
+    }
+}
+
+/* Kruis van het uitklapmenu: tooltip alleen met een muis. Op een
+   aanraakscherm zou hij na het openen van het menu blijven staan. */
+@media (min-width: 641px) and (hover: hover) {
+    .nav-toggle--active:hover::before {
+        opacity: 1;
+        visibility: visible;
+        transform: translate(-50%, 0);
     }
 }
