@@ -4201,21 +4201,38 @@ html.donker .header--gescrold .nav {
 }
 
 /* =========================================================
-   COOKIEMELDING — mobiel: knoptekst even groot als de andere
-   primaire knoppen (contactknoppen: 18px)
+   COOKIEMELDING: knoppen even groot als de chip "meer informatie
+   luchtopnamen" (.service-chip), op alle schermen naast elkaar.
+   Past dat niet (heel smal scherm), dan komen ze onder elkaar.
    ========================================================= */
-@media (max-width: 640px) {
-    .cookie-notice .cookie-accept-btn {
-        font-size: 18px !important;
+.cookie-notice .cookie-buttons {
+    flex-direction: row !important;
+    flex-wrap: wrap;
+    justify-content: flex-start !important;
+    gap: 8px !important;
+}
+
+.cookie-notice .cookie-accept-btn {
+    flex: 0 0 auto !important;
+    width: auto !important;
+    height: 48px !important;
+    padding: 0 24px !important;
+    font-size: 16px !important;
+    line-height: 1 !important;
+}
+
+/* smalle telefoons (360px): zonder tussenruimte passen ze nog naast elkaar;
+   "Afwijzen" heeft geen omlijning, dus er blijft zichtbaar ruimte tussen */
+@media (max-width: 374px) {
+    .cookie-notice .cookie-buttons {
+        column-gap: 0 !important;
     }
 }
 
 /* =========================================================
-   PRIMAIRE KNOPPEN — overal gelijk: 64px hoog, 16px padding
-   boven en onder (cookiemelding en contact, alle schermen).
-   Padding links/rechts blijft zoals per scherm ingesteld.
+   CONTACTKNOPPEN — 64px hoog, 16px padding boven en onder
+   (alle schermen). Padding links/rechts blijft per scherm ingesteld.
    ========================================================= */
-.cookie-notice .cookie-accept-btn,
 .contact .contact-btn {
     height: 64px !important;
     min-height: 64px !important;
