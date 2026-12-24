@@ -3830,12 +3830,6 @@ html.donker .pagina-tekst {
     background-color: #1A1E23 !important;
 }
 
-html.donker .nav-menu a:hover,
-html.donker .nav-menu a:active,
-html.donker .nav-menu a.active {
-    background: #1A1E23 !important;
-}
-
 /* Navy logo's en iconen worden licht; witte details worden donker */
 html.donker .nav-logo,
 html.donker .tekstpagina-logo img,
@@ -4684,5 +4678,69 @@ body:not(.pagina-tekst) .footer {
     .footer-thema .thema-schuif::before {
         transform: translate(-50%, 0);
         transition: none;
+    }
+}
+
+/* Menu op desktop: verticale lijn tussen "contact" en de taalkeuze (EN/NL),
+   precies midden tussen beide woorden. Het uitklapmenu heeft op die
+   plek een lange streep. */
+.nav-menu:not(.nav-menu--active) .nav-taal {
+    position: relative;
+}
+
+.nav-menu:not(.nav-menu--active) .nav-taal::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: -37px; /* midden tussen de woorden, niet tussen de knopvlakken */
+    width: 2px;
+    height: 24px;
+    background-color: var(--color-primary);
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+}
+
+/* Menu op desktop: subtielere slagschaduw na het scrollen */
+@media (min-width: 1200px) {
+    .header--gescrold .nav {
+        box-shadow:
+            0 1px 4px rgba(0, 20, 39, 0.03),
+            0 8px 32px rgba(0, 20, 39, 0.05);
+    }
+
+    html.donker .header--gescrold .nav {
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+    }
+}
+
+/* =========================================================
+   MENU: geen gekleurd vlak bij hover, indrukken of na een klik;
+   in plaats daarvan wordt de tekst zwaarder (Bold, net als bij de
+   actieve sectie). Hover alleen met een muis, zodat de tekst op een
+   telefoon niet zwaar blijft na een tik.
+   ========================================================= */
+.nav-menu a:hover,
+.nav-menu a:active,
+.nav-menu a.active {
+    background: transparent !important;
+    transform: none !important;
+}
+
+.nav-menu a:active,
+.nav-menu a:focus-visible {
+    font-weight: 700 !important;
+}
+
+@media (hover: hover) {
+    .nav-menu a:hover {
+        font-weight: 700 !important;
+    }
+}
+
+/* Tablet: ruimte onder de uitgeklapte tekst over luchtopnamen, zodat hij
+   niet tegen de foto eronder staat */
+@media (min-width: 641px) and (max-width: 810px) {
+    .service-info .service-info-tekst {
+        padding-bottom: var(--spacing-2xl);
     }
 }
