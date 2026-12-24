@@ -3663,15 +3663,13 @@ main {
     max-width: 640px;
 }
 
-/* Footer mobiel: het lange streepje op een eigen regel */
-@media (max-width: 640px) {
-    .footer .footer-streep {
-        display: block; /* spatie ervoor valt vanzelf weg */
-    }
+/* Footer (alle schermen): het lange streepje op een eigen regel */
+.footer .footer-streep {
+    display: block; /* spatie ervoor valt vanzelf weg */
+}
 
-    .footer .footer-streep + .tablet-break {
-        display: none !important; /* geen lege regel na het streepje */
-    }
+.footer .footer-streep + .tablet-break {
+    display: none !important; /* geen lege regel na het streepje */
 }
 
 /* =========================================================
@@ -4575,4 +4573,116 @@ html.donker .scroll-arrow-link:focus-visible .scroll-arrow-icon {
 
 .projecten-carousel .carousel-pagination {
     pointer-events: none; /* mag de pijlen niet afdekken */
+}
+
+/* =========================================================
+   GELIJKE RUIMTE: tussen de logo's en de contacttekst, en tussen de
+   sociale-media-knoppen en de footer, staat evenveel ruimte als boven
+   "Mensen zien wie je bent" (witte vlak bij projecten).
+   De vaste waarden erachter zijn de lege ruimte in de tekstregels zelf.
+   ========================================================= */
+:root {
+    --ruimte-boven-tekst: 181px;
+}
+
+@media (max-width: 810px) {
+    :root {
+        --ruimte-boven-tekst: 108px; /* titel staat hier boven de tekst */
+    }
+}
+
+@media (max-width: 640px) {
+    :root {
+        --ruimte-boven-tekst: 84px;
+    }
+}
+
+/* logo's -> contact: ruimte boven de logo's blijft gelijk */
+.clients {
+    min-height: 0;
+    padding-top: 104px;
+    padding-bottom: calc(var(--ruimte-boven-tekst) - var(--spacing-4xl) - 8px);
+}
+
+@media (max-width: 810px) {
+    .clients {
+        height: 172px !important;
+        align-items: flex-end !important; /* geen lege ruimte onder de logo's */
+    }
+
+    .contact {
+        padding-top: calc(var(--ruimte-boven-tekst) - 8px);
+    }
+}
+
+/* sociale-media-knoppen -> footer (niet op de privacy- en cookiepagina) */
+body:not(.pagina-tekst) .footer {
+    padding-top: 0;
+}
+
+.contact {
+    padding-bottom: calc(var(--ruimte-boven-tekst) - 28px) !important;
+}
+
+/* =========================================================
+   TOOLTIPS (tablet en desktop): social-media-knoppen en de
+   schakelaar voor donkere weergave. De naam bij de social media komt
+   uit aria-label, de tekst bij de schakelaar uit data-tip-licht en
+   data-tip-donker in de HTML. Staan onder de knop, zodat ze op
+   tablet niet over "blijf op de hoogte" vallen.
+   ========================================================= */
+@media (min-width: 641px) {
+    .social-icons-wrapper .social-link {
+        position: relative;
+    }
+
+    .social-icons-wrapper .social-link::before,
+    .footer-thema .thema-schuif::before {
+        content: attr(aria-label);
+        position: absolute;
+        top: calc(100% + 12px);
+        left: 50%;
+        z-index: 10;
+        padding: calc(var(--spacing-xs) / 2) 12px;
+        border-radius: 80px;
+        background-color: var(--color-primary);
+        color: var(--color-white);
+        font-family: var(--font-sans);
+        font-size: 14px;
+        font-weight: 400;
+        line-height: 20px;
+        letter-spacing: normal;
+        text-transform: none;
+        white-space: nowrap;
+        pointer-events: none;
+        opacity: 0;
+        visibility: hidden;
+        transform: translate(-50%, -6px);
+        transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s;
+    }
+
+    .footer-thema .thema-schuif::before {
+        content: attr(data-tip-licht);
+    }
+
+    .footer-thema .thema-switch[aria-checked="true"] .thema-schuif::before {
+        content: attr(data-tip-donker);
+    }
+
+    .social-icons-wrapper .social-link:hover::before,
+    .social-icons-wrapper .social-link:focus-visible::before,
+    .footer-thema .thema-switch:hover .thema-schuif::before,
+    .footer-thema .thema-switch:focus-visible .thema-schuif::before {
+        opacity: 1;
+        visibility: visible;
+        transform: translate(-50%, 0);
+    }
+}
+
+@media (min-width: 641px) and (prefers-reduced-motion: reduce) {
+    .social-icons-wrapper .social-link::before,
+    .footer-thema .thema-schuif::before {
+        transform: translate(-50%, 0);
+        transition: none;
+    }
 }
