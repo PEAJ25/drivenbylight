@@ -3369,8 +3369,9 @@ html {
     box-sizing: border-box;
     height: calc(var(--menu-boven) + var(--menu-hoogte));
     margin: 0;
-    /* zelfde plek als logo en knop in het menu van de homepage */
-    padding: var(--menu-boven) calc(var(--menu-rand) + 16px) 0 calc(var(--menu-rand) + 40px);
+    /* logo: links op één lijn met de tekst (zie padding van .tekstpagina);
+       sluitknop: zelfde plek als de knop in het menu van de homepage */
+    padding: var(--menu-boven) calc(var(--menu-rand) + 16px) 0 160px;
     background-color: var(--color-white);
 }
 
@@ -3447,7 +3448,7 @@ html {
 
 @media (max-width: 768px) {
     .tekstpagina-kop {
-        padding-left: calc(var(--menu-rand) + 24px);
+        padding-left: 24px;
         padding-right: calc(var(--menu-rand) + 12px);
     }
 
