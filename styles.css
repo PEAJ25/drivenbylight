@@ -3369,9 +3369,8 @@ html {
     box-sizing: border-box;
     height: calc(var(--menu-boven) + var(--menu-hoogte));
     margin: 0;
-    /* logo: links op één lijn met de tekst (zie padding van .tekstpagina);
-       sluitknop: zelfde plek als de knop in het menu van de homepage */
-    padding: var(--menu-boven) calc(var(--menu-rand) + 16px) 0 160px;
+    /* logo en sluitknop: zelfde plek als in het menu van de homepage */
+    padding: var(--menu-boven) calc(var(--menu-rand) + 16px) 0 calc(var(--menu-rand) * 2);
     background-color: var(--color-white);
 }
 
@@ -3448,7 +3447,6 @@ html {
 
 @media (max-width: 768px) {
     .tekstpagina-kop {
-        padding-left: 24px;
         padding-right: calc(var(--menu-rand) + 12px);
     }
 
@@ -4769,5 +4767,22 @@ body:not(.pagina-tekst) .footer {
         opacity: 1;
         visibility: visible;
         transform: translate(-50%, 0);
+    }
+}
+
+/* Cookies en privacy: tekst op tablet op dezelfde lijn als de
+   projecttitels op de homepage (mobiel 24px en desktop 160px klopten al) */
+@media (min-width: 641px) and (max-width: 767px) {
+    .pagina-tekst .tekstpagina {
+        padding-left: var(--spacing-2xl);
+        padding-right: var(--spacing-2xl);
+    }
+}
+
+@media (min-width: 768px) and (max-width: 810px),
+       (min-width: 811px) and (max-width: 1399px) and (orientation: portrait) {
+    .pagina-tekst .tekstpagina {
+        padding-left: 80px;
+        padding-right: 80px;
     }
 }
