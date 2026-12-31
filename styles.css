@@ -4775,3 +4775,26 @@ body:not(.pagina-tekst) .footer {
 .pagina-tekst .tekstpagina {
     padding-left: calc(var(--menu-rand) * 2);
 }
+
+/* Carrouselknoppen bij hover: wit vlak met donkerblauwe chevron, in licht
+   en donker gelijk (vaste kleuren, want de variabelen wisselen in donker).
+   Op telefoons niet: daar zou de kleur na een tik blijven hangen. */
+@media (hover: hover), (min-width: 641px) {
+    .projecten-carousel .carousel-btn:not(:disabled):hover,
+    .photo-carousel-btn:not(:disabled):hover {
+        background-color: #ffffff !important;
+        border-color: #ffffff !important;
+    }
+
+    .carousel-btn.prev:not(:disabled):hover img,
+    .photo-carousel-btn.prev:not(:disabled):hover img {
+        content: url("data:image/svg+xml,%3Csvg width='15' height='26' viewBox='0 0 15 26' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M14.3848 23.5306L3.98476 12.7705L14.3291 2.01023L12.4033 -8.66115e-08L-6.28795e-05 12.7705L12.4599 25.6L14.3848 23.5306Z' fill='%23001427'/%3E%3C/svg%3E");
+        filter: none !important;
+    }
+
+    .carousel-btn.next:not(:disabled):hover img,
+    .photo-carousel-btn.next:not(:disabled):hover img {
+        content: url("data:image/svg+xml,%3Csvg width='15' height='26' viewBox='0 0 15 26' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M-1.02856e-06 2.06947L10.4 12.8296L0.0557006 23.5899L1.98144 25.6001L14.3848 12.8296L1.9249 9.52833e-05L-1.02856e-06 2.06947Z' fill='%23001427'/%3E%3C/svg%3E");
+        filter: none !important;
+    }
+}
