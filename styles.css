@@ -4770,19 +4770,8 @@ body:not(.pagina-tekst) .footer {
     }
 }
 
-/* Cookies en privacy: tekst op tablet op dezelfde lijn als de
-   projecttitels op de homepage (mobiel 24px en desktop 160px klopten al) */
-@media (min-width: 641px) and (max-width: 767px) {
-    .pagina-tekst .tekstpagina {
-        padding-left: var(--spacing-2xl);
-        padding-right: var(--spacing-2xl);
-    }
-}
-
-@media (min-width: 768px) and (max-width: 810px),
-       (min-width: 811px) and (max-width: 1399px) and (orientation: portrait) {
-    .pagina-tekst .tekstpagina {
-        padding-left: 80px;
-        padding-right: 80px;
-    }
+/* Cookies en privacy: tekst links op één lijn met het logo, dat op
+   dezelfde plek staat als in het menu van de homepage */
+.pagina-tekst .tekstpagina {
+    padding-left: calc(var(--menu-rand) * 2);
 }

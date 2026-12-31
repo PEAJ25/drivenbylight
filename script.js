@@ -720,3 +720,56 @@ document.addEventListener('DOMContentLoaded', function() {
         );
     });
 })();
+
+// ============================================================
+// Terug van cookies of privacy: op dezelfde plek verder
+// - Bij een klik op zo'n link bewaren we de scrollpositie. In de footer
+//   meten we vanaf de onderkant, zodat het blijft kloppen als de pagina
+//   erboven nog aan het laden is.
+// - Het kruisje op die pagina's zet 'dbl-terug'; dan herstellen we de plek.
+// ============================================================
+(function () {
+    const PLEK = 'dbl-plek';
+    const TERUG = 'dbl-terug';
+    const pagina = location.pathname.replace(/index\.html$/, '');
+    const hoogte = () => document.documentElement.scrollHeight;
+
+    document.querySelectorAll('a[href="cookies.html"], a[href="privacy.html"]').forEach(link => {
+        link.addEventListener('click', () => {
+            const plek = { pagina, y: window.scrollY };
+            if (link.closest('.footer')) plek.vanOnder = hoogte() - window.scrollY;
+            try { sessionStorage.setItem(PLEK, JSON.stringify(plek)); } catch (e) {}
+        });
+    });
+
+    const terugNaarPlek = () => {
+        let plek = null;
+        try {
+            if (sessionStorage.getItem(TERUG)) plek = JSON.parse(sessionStorage.getItem(PLEK));
+            sessionStorage.removeItem(TERUG);
+        } catch (e) {}
+        if (!plek || plek.pagina !== pagina) return;
+
+        const herstel = () => window.scrollTo({
+            top: plek.vanOnder ? hoogte() - plek.vanOnder : plek.y,
+            behavior: 'instant'
+        });
+        herstel();
+
+        // Verspringt de pagina nog door het laden, dan de plek vasthouden,
+        // tot de bezoeker zelf iets doet (of 1 seconde na het laden).
+        const volger = new ResizeObserver(herstel);
+        volger.observe(document.body);
+        const stop = () => volger.disconnect();
+        ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(soort =>
+            window.addEventListener(soort, stop, { once: true, passive: true }));
+        const straksStoppen = () => setTimeout(stop, 1000);
+        if (document.readyState === 'complete') straksStoppen();
+        else window.addEventListener('load', straksStoppen, { once: true });
+    };
+
+    // Meteen, zodat je de bovenkant van de pagina niet eerst ziet; en ook als
+    // de browser de homepage uit zijn geheugen terughaalt.
+    terugNaarPlek();
+    window.addEventListener('pageshow', e => { if (e.persisted) terugNaarPlek(); });
+})();

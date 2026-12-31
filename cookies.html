@@ -8,8 +8,8 @@
     <link rel="alternate" hreflang="nl" href="https://drivenbylight.nl/cookies.html">
     <link rel="alternate" hreflang="en-GB" href="https://drivenbylight.nl/en/cookies.html">
     <link rel="alternate" hreflang="x-default" href="https://drivenbylight.nl/cookies.html">
-    <link rel="stylesheet" href="styles.css?v=20261231a">
-    <script src="thema.js?v=20261231a"></script>
+    <link rel="stylesheet" href="styles.css?v=20261231c">
+    <script src="thema.js?v=20261231c"></script>
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <link rel="icon" type="image/png" href="images/icons/favicon.png">
 </head>
@@ -51,12 +51,16 @@
         </div>
     </footer>
     <script>
-        // Sluiten: terug naar de vorige pagina van deze site, op dezelfde plek
-        // (bijvoorbeeld de footer). Direct geopend? Dan naar de homepage.
+        // Sluiten: altijd terug naar de homepage, op de plek waar op de link
+        // in de footer is geklikt. Die plek bewaart en herstelt script.js.
         document.querySelector('.tekstpagina-sluit').addEventListener('click', function (e) {
+            if (e.metaKey || e.ctrlKey || e.shiftKey) return;
             try {
-                var vorige = document.referrer && new URL(document.referrer);
-                if (vorige && vorige.origin === location.origin && history.length > 1) {
+                sessionStorage.setItem('dbl-terug', '1');
+                // Rechtstreeks van de homepage gekomen? Dan is 'vorige' het snelst.
+                var home = new URL('./', location.href).href;
+                var vorige = document.referrer.split('#')[0].replace(/index\.html$/, '');
+                if (vorige === home && history.length > 1) {
                     e.preventDefault();
                     history.back();
                 }
