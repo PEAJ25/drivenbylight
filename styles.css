@@ -4812,11 +4812,11 @@ body:not(.pagina-tekst) .footer {
     :root {
         --menu-hoogte: 80px;
         --tl-rand: calc(var(--menu-rand) * 2); /* alles links op één lijn met het logo */
-        --tl-sectie: max(500px, min(66vh, 42vw)); /* secties met foto's: hooguit twee derde van het scherm, ook in een hoog venster */
-        --tl-ruimte: var(--spacing-3xl);       /* boven en onder tekstblokken */
-        --tl-titel: 80px;
-        --tl-tekst: 20px;
-        --tl-regel: 32px;
+        --tl-sectie: max(560px, min(72vh, 46vw)); /* secties met foto's; ook in een hoog venster niet te hoog */
+        --tl-ruimte: 112px;       /* boven en onder tekstblokken */
+        --tl-titel: 64px;
+        --tl-tekst: 18px;
+        --tl-regel: 30px;
     }
 
     .nav-logo,
@@ -4847,7 +4847,7 @@ body:not(.pagina-tekst) .footer {
     .photo-service-title,
     .contact .contact-title {
         font-size: var(--tl-titel) !important;
-        line-height: 88px !important;
+        line-height: 72px !important;
     }
 
     .projecten-header-description,
@@ -4858,9 +4858,13 @@ body:not(.pagina-tekst) .footer {
         line-height: var(--tl-regel) !important;
     }
 
+    .services .service-info {
+        margin-top: var(--spacing-lg) !important;
+    }
+
     .services .service-info-tekst {
-        font-size: 18px !important;
-        line-height: 28px !important;
+        font-size: 16px !important;
+        line-height: 26px !important;
     }
 
     /* --- projecten: kop --- */
@@ -4902,21 +4906,21 @@ body:not(.pagina-tekst) .footer {
     /* grootste maat; script.js maakt lange titels kleiner */
     .projecten-carousel .project-content h3,
     .projecten-carousel .project-content h3.project-title-1 {
-        font-size: 72px !important;
-        line-height: 80px !important;
+        font-size: 64px !important;
+        line-height: 72px !important;
         margin-bottom: 0 !important;
     }
 
     .projecten-carousel .carousel-controls {
         left: var(--tl-rand) !important;
-        bottom: var(--spacing-lg) !important;
+        bottom: var(--spacing-xl) !important;
         height: auto !important;
         padding: 0 !important;
     }
 
     .projecten-carousel .carousel-pagination {
         right: var(--tl-rand) !important;
-        bottom: var(--spacing-lg) !important;
+        bottom: var(--spacing-xl) !important;
         height: auto !important;
         padding: 0 !important;
     }
@@ -4964,7 +4968,7 @@ body:not(.pagina-tekst) .footer {
         width: 100% !important;
         max-width: none !important;
         margin: 0 !important;
-        padding: var(--spacing-lg) var(--spacing-2xl) var(--spacing-lg) var(--tl-rand) !important;
+        padding: var(--spacing-2xl) var(--spacing-2xl) var(--spacing-2xl) var(--tl-rand) !important;
     }
 
     .photo-service-section .photo-service-content {
@@ -4984,12 +4988,12 @@ body:not(.pagina-tekst) .footer {
 
     .photo-services .photo-carousel-controls,
     .photo-service-section .photo-carousel-controls {
-        bottom: 96px !important;
+        bottom: 112px !important;
     }
 
     .photo-services .photo-carousel-progress,
     .photo-service-section .photo-carousel-progress {
-        bottom: var(--spacing-lg) !important;
+        bottom: var(--spacing-xl) !important;
     }
 
     /* --- carrouselknoppen en paginanummers --- */
@@ -5007,7 +5011,7 @@ body:not(.pagina-tekst) .footer {
 
     /* --- merken --- */
     .clients {
-        padding: var(--spacing-2xl) 0 !important;
+        padding: 80px 0 !important;
     }
 
     .clients .container {
@@ -5028,8 +5032,8 @@ body:not(.pagina-tekst) .footer {
 
     /* --- contact --- */
     .contact {
-        padding-top: var(--spacing-2xl) !important;
-        padding-bottom: var(--tl-ruimte) !important;
+        padding-top: var(--spacing-3xl) !important;
+        padding-bottom: var(--spacing-4xl) !important;
     }
 
     .contact .container {
@@ -5044,7 +5048,7 @@ body:not(.pagina-tekst) .footer {
         width: 100% !important;
         max-width: none !important;
         justify-content: space-between !important;
-        margin-bottom: var(--spacing-2xl) !important;
+        margin-bottom: 80px !important;
     }
 
     .contact .contact-description {
@@ -5054,8 +5058,8 @@ body:not(.pagina-tekst) .footer {
     }
 
     .contact .contact-methods {
-        gap: var(--spacing-sm) !important; /* zo passen de knoppen op 1024px op één rij */
-        margin-bottom: var(--spacing-xl) !important;
+        gap: var(--spacing-md) !important;
+        margin-bottom: 56px !important;
     }
 
     .contact .contact-btn {
@@ -5091,7 +5095,7 @@ body:not(.pagina-tekst) .footer {
 
     /* --- footer --- */
     .footer {
-        padding-bottom: var(--spacing-2xl) !important;
+        padding-bottom: var(--spacing-3xl) !important;
     }
 
     .footer p {
