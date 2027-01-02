@@ -4800,7 +4800,7 @@ body:not(.pagina-tekst) .footer {
 }
 
 /* =========================================================
-   LABEL BOVEN TITELS ("service", "project"): zelfde stijl als
+   LABEL BOVEN PROJECTTITELS ("project"): zelfde stijl als
    "blijf op de hoogte" (.social-text)
    ========================================================= */
 .titel-label {
@@ -4811,10 +4811,6 @@ body:not(.pagina-tekst) .footer {
     line-height: 32px !important;
     text-align: left;
     text-transform: uppercase;
-    color: var(--color-primary);
-}
-
-.project-content .titel-label {
     color: #ffffff; /* staat op de foto, ook in donkere weergave wit */
 }
 
@@ -4822,9 +4818,92 @@ body:not(.pagina-tekst) .footer {
     .titel-label {
         font-size: 20px !important;
     }
+}
 
-    .photo-service-content .titel-label {
-        margin-bottom: 0; /* dit blok heeft zelf al 16px tussen de onderdelen */
+/* =========================================================
+   SERVICES: kop met korte tekst, zelfde opbouw als de kop "projecten".
+   Lichte achtergrond, zodat hij loskomt van het witte tekstblok eronder.
+   ========================================================= */
+.services-header {
+    background-color: var(--color-beige);
+}
+
+html.donker .services-header {
+    background-color: #1A1E23;
+}
+
+/* desktop: "services" begint op dezelfde lijn als het bredere "projecten" */
+@media (min-width: 1200px) {
+    html[lang="nl"] .services-header .projecten-header-left {
+        min-width: 527px;
+    }
+}
+
+/* Staande tablets: koppen "projecten" en "services" passen naast hun tekst
+   (met de desktopmaten liep de tekst rechts van het scherm af) */
+@media (min-width: 811px) and (max-width: 1399px) and (orientation: portrait) {
+    .projecten-header-content {
+        box-sizing: border-box;
+        width: 100% !important;
+        max-width: none !important;
+        margin: 0 !important;
+        padding: 0 80px !important;
+        justify-content: space-between;
+    }
+
+    .projecten-header-title {
+        font-size: clamp(64px, 8vw, 96px) !important;
+        line-height: 1.1 !important;
+    }
+
+    .projecten-header-right {
+        flex: 0 1 480px;
+    }
+
+    .projecten-header-description {
+        width: 100% !important;
+        font-size: 20px !important;
+    }
+
+    /* video en photo: tekstblok past in zijn halve scherm */
+    .services .service-content,
+    .photo-service-section .photo-service-content {
+        box-sizing: border-box;
+        width: 100% !important;
+        max-width: none !important;
+        margin: 0 !important;
+        padding: 0 16px 0 80px !important;
+    }
+
+    .photo-service-section .photo-service-content {
+        padding: 0 80px 0 40px !important;
+    }
+
+    .services .service-chip {
+        padding-left: var(--spacing-sm);
+        padding-right: var(--spacing-sm);
+        white-space: nowrap;
+    }
+
+    .photo-services .photo-carousel-controls,
+    .photo-services .photo-carousel-progress {
+        left: 40px !important;
+    }
+
+    .photo-service-section .photo-carousel-controls,
+    .photo-service-section .photo-carousel-progress {
+        left: 80px !important;
+    }
+
+    .service-title,
+    .photo-service-title {
+        font-size: 88px !important;
+        line-height: 96px !important;
+    }
+
+    .services .service-description,
+    .photo-service-section .photo-service-description {
+        font-size: 20px !important;
     }
 }
 
