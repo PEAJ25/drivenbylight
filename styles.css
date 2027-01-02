@@ -4812,7 +4812,7 @@ body:not(.pagina-tekst) .footer {
     :root {
         --menu-hoogte: 80px;
         --tl-rand: calc(var(--menu-rand) * 2); /* alles links op één lijn met het logo */
-        --tl-sectie: clamp(500px, 66vh, 640px); /* secties met foto's: ca. twee derde van het scherm */
+        --tl-sectie: max(500px, min(66vh, 42vw)); /* secties met foto's: hooguit twee derde van het scherm, ook in een hoog venster */
         --tl-ruimte: var(--spacing-3xl);       /* boven en onder tekstblokken */
         --tl-titel: 80px;
         --tl-tekst: 20px;
