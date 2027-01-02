@@ -4821,17 +4821,9 @@ body:not(.pagina-tekst) .footer {
 }
 
 /* =========================================================
-   SERVICES: kop met korte tekst, zelfde opbouw als de kop "projecten".
-   Lichte achtergrond, zodat hij loskomt van het witte tekstblok eronder.
+   SERVICES: kop met korte tekst, zelfde opbouw en achtergrond als de
+   kop "projecten" (.projecten-header).
    ========================================================= */
-.services-header {
-    background-color: var(--color-beige);
-}
-
-html.donker .services-header {
-    background-color: #1A1E23;
-}
-
 /* desktop: "services" begint op dezelfde lijn als het bredere "projecten" */
 @media (min-width: 1200px) {
     html[lang="nl"] .services-header .projecten-header-left {
