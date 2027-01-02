@@ -4812,7 +4812,7 @@ body:not(.pagina-tekst) .footer {
     :root {
         --menu-hoogte: 80px;
         --tl-rand: calc(var(--menu-rand) * 2); /* alles links op één lijn met het logo */
-        --tl-sectie: clamp(540px, calc(100vh - 136px), 800px); /* past onder het menu */
+        --tl-sectie: clamp(500px, 66vh, 640px); /* secties met foto's: ca. twee derde van het scherm */
         --tl-ruimte: var(--spacing-3xl);       /* boven en onder tekstblokken */
         --tl-titel: 80px;
         --tl-tekst: 20px;
@@ -4909,14 +4909,14 @@ body:not(.pagina-tekst) .footer {
 
     .projecten-carousel .carousel-controls {
         left: var(--tl-rand) !important;
-        bottom: var(--spacing-xl) !important;
+        bottom: var(--spacing-lg) !important;
         height: auto !important;
         padding: 0 !important;
     }
 
     .projecten-carousel .carousel-pagination {
         right: var(--tl-rand) !important;
-        bottom: var(--spacing-xl) !important;
+        bottom: var(--spacing-lg) !important;
         height: auto !important;
         padding: 0 !important;
     }
@@ -4964,7 +4964,7 @@ body:not(.pagina-tekst) .footer {
         width: 100% !important;
         max-width: none !important;
         margin: 0 !important;
-        padding: var(--spacing-xl) var(--spacing-2xl) var(--spacing-xl) var(--tl-rand) !important;
+        padding: var(--spacing-lg) var(--spacing-2xl) var(--spacing-lg) var(--tl-rand) !important;
     }
 
     .photo-service-section .photo-service-content {
@@ -4984,12 +4984,12 @@ body:not(.pagina-tekst) .footer {
 
     .photo-services .photo-carousel-controls,
     .photo-service-section .photo-carousel-controls {
-        bottom: 120px !important;
+        bottom: 96px !important;
     }
 
     .photo-services .photo-carousel-progress,
     .photo-service-section .photo-carousel-progress {
-        bottom: 40px !important;
+        bottom: var(--spacing-lg) !important;
     }
 
     /* --- carrouselknoppen en paginanummers --- */
