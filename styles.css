@@ -5002,12 +5002,26 @@ html.donker .services-header {
         max-width: none !important;
         margin: 0 !important;
         padding: 0 var(--tl-rand) !important;
-        justify-content: space-between;
+        justify-content: flex-start;
+        gap: 40px !important; /* zelfde afstand tussen titel en tekst als op desktop */
     }
 
-    .projecten-header-right,
+    /* even breed bij "projecten" en "services": teksten beginnen op één lijn */
+    .projecten-header-left {
+        flex: 0 0 302px !important;
+        min-width: 0 !important;
+    }
+
+    html:not([lang="nl"]) .projecten-header-left {
+        flex-basis: 220px !important; /* "projects" en "services" zijn korter */
+    }
+
+    .projecten-header-right {
+        flex: 0 1 480px !important;
+    }
+
     .projecten-header-description {
-        width: 42vw !important;
+        width: 100% !important;
         max-width: 480px !important;
     }
 
@@ -5170,7 +5184,8 @@ html.donker .services-header {
     .contact .contact-header {
         width: 100% !important;
         max-width: none !important;
-        justify-content: space-between !important;
+        justify-content: center !important; /* als op desktop: samen in het midden, 64px ertussen */
+        gap: var(--spacing-2xl) !important;
         margin-bottom: 80px !important;
     }
 
