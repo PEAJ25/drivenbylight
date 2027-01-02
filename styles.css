@@ -4800,16 +4800,36 @@ body:not(.pagina-tekst) .footer {
 }
 
 /* =========================================================
-   HERO, tablet liggend: minder hoog, zodat er meer van de pagina in beeld
-   komt. Alleen de onderkant valt weg: --hero-h (de gewone hoogte) bepaalt
-   nog steeds de grootte en plek van de video, dus de hoofden blijven op
-   hetzelfde punt onder het menu staan.
+   TABLET LIGGEND: alles in verhouding tot het scherm
+   Een liggende iPad is 690-1000px hoog; de desktopmaten (secties van
+   1080px, titels van 112px) zijn daar te groot. Hier staan alle maten
+   voor dit formaat bij elkaar.
    Tot 1199px altijd; daarboven alleen op aanraakschermen (iPad Pro), zodat
    laptops hetzelfde blijven.
    ========================================================= */
 @media (min-width: 811px) and (max-width: 1199px) and (orientation: landscape),
        (min-width: 1200px) and (max-width: 1399px) and (orientation: landscape) and (pointer: coarse) {
+    :root {
+        --menu-hoogte: 80px;
+        --tl-rand: calc(var(--menu-rand) * 2); /* alles links op één lijn met het logo */
+        --tl-sectie: clamp(540px, calc(100vh - 136px), 800px); /* past onder het menu */
+        --tl-ruimte: var(--spacing-3xl);       /* boven en onder tekstblokken */
+        --tl-titel: 80px;
+        --tl-tekst: 20px;
+        --tl-regel: 32px;
+    }
+
+    .nav-logo,
+    .tekstpagina-logo img {
+        height: 36px !important;
+    }
+
+    /* --- bovenste video: lager. --hero-h en --hero-verschuiving houden de
+       oude waarden, zodat het beeld op dezelfde plek blijft staan en de
+       hoofden onder het menu vandaan blijven --- */
     .hero {
+        --hero-h: 792px;
+        --hero-verschuiving: 56px;
         height: clamp(440px, 60vh, 600px) !important;
     }
 
@@ -4817,22 +4837,272 @@ body:not(.pagina-tekst) .footer {
         top: calc(var(--hero-h) / 2 + var(--hero-verschuiving)) !important;
     }
 
-    /* grijze balk met de chevron: even hoog als op mobiel */
     .scroll-indicator {
         height: 104px !important;
     }
 
-    /* contact: boven en onder elk blok 16px minder ruimte dan op desktop */
+    /* --- titels en tekst --- */
+    .projecten-header-title,
+    .service-title,
+    .photo-service-title,
+    .contact .contact-title {
+        font-size: var(--tl-titel) !important;
+        line-height: 88px !important;
+    }
+
+    .projecten-header-description,
+    .services .service-description,
+    .photo-service-section .photo-service-description,
+    .contact .contact-description {
+        font-size: var(--tl-tekst) !important;
+        line-height: var(--tl-regel) !important;
+    }
+
+    .services .service-info-tekst {
+        font-size: 18px !important;
+        line-height: 28px !important;
+    }
+
+    /* --- projecten: kop --- */
+    .projecten-header {
+        height: auto !important;
+        padding: var(--tl-ruimte) 0 !important;
+    }
+
+    .projecten-header-content {
+        box-sizing: border-box;
+        width: 100% !important;
+        max-width: none !important;
+        margin: 0 !important;
+        padding: 0 var(--tl-rand) !important;
+        justify-content: space-between;
+    }
+
+    .projecten-header-right,
+    .projecten-header-description {
+        width: 42vw !important;
+        max-width: 480px !important;
+    }
+
+    /* --- projecten: carrousel --- */
+    .projecten,
+    .projecten-carousel,
+    .projecten-carousel .carousel-container,
+    .projecten-carousel .carousel-track,
+    .projecten-carousel .project-slide,
+    .projecten-carousel .project-image {
+        height: var(--tl-sectie) !important;
+        min-height: 0 !important;
+    }
+
+    .projecten-carousel .project-content {
+        left: var(--tl-rand) !important;
+    }
+
+    /* grootste maat; script.js maakt lange titels kleiner */
+    .projecten-carousel .project-content h3,
+    .projecten-carousel .project-content h3.project-title-1 {
+        font-size: 72px !important;
+        line-height: 80px !important;
+        margin-bottom: 0 !important;
+    }
+
+    .projecten-carousel .carousel-controls {
+        left: var(--tl-rand) !important;
+        bottom: var(--spacing-xl) !important;
+        height: auto !important;
+        padding: 0 !important;
+    }
+
+    .projecten-carousel .carousel-pagination {
+        right: var(--tl-rand) !important;
+        bottom: var(--spacing-xl) !important;
+        height: auto !important;
+        padding: 0 !important;
+    }
+
+    /* --- video en photo services --- */
+    .services,
+    .services-container,
+    .photo-service-section,
+    .photo-service-container {
+        height: auto !important;
+        min-height: var(--tl-sectie) !important;
+    }
+
+    .services .service-column,
+    .photo-service-section .photo-carousel,
+    .photo-service-section .text-column {
+        height: auto !important;
+        min-height: var(--tl-sectie) !important;
+    }
+
+    /* foto's vullen hun vak, ook als het tekstblok ernaast langer wordt
+       (luchtopnamen opengeklapt) */
+    .services .photo-carousel,
+    .photo-service-section .photo-carousel {
+        align-self: stretch !important;
+        height: auto !important;
+        min-height: var(--tl-sectie) !important;
+    }
+
+    .photo-carousel .photo-carousel-track {
+        position: absolute !important;
+        top: 0;
+        left: 0;
+        height: 100% !important;
+    }
+
+    .photo-carousel .photo-carousel-slide,
+    .photo-carousel .photo-carousel-slide img {
+        height: 100% !important;
+    }
+
+    .services .service-content,
+    .photo-service-section .photo-service-content {
+        box-sizing: border-box;
+        width: 100% !important;
+        max-width: none !important;
+        margin: 0 !important;
+        padding: var(--spacing-xl) var(--spacing-2xl) var(--spacing-xl) var(--tl-rand) !important;
+    }
+
+    .photo-service-section .photo-service-content {
+        padding-left: var(--spacing-2xl) !important;
+        padding-right: var(--tl-rand) !important;
+    }
+
+    .photo-services .photo-carousel-controls,
+    .photo-services .photo-carousel-progress {
+        left: var(--spacing-2xl) !important;
+    }
+
+    .photo-service-section .photo-carousel-controls,
+    .photo-service-section .photo-carousel-progress {
+        left: var(--tl-rand) !important;
+    }
+
+    .photo-services .photo-carousel-controls,
+    .photo-service-section .photo-carousel-controls {
+        bottom: 120px !important;
+    }
+
+    .photo-services .photo-carousel-progress,
+    .photo-service-section .photo-carousel-progress {
+        bottom: 40px !important;
+    }
+
+    /* --- carrouselknoppen en paginanummers --- */
+    .projecten-carousel .carousel-btn,
+    .photo-carousel-btn {
+        width: 56px !important;
+        height: 56px !important;
+    }
+
+    .projecten-carousel .page-number,
+    .photo-page-number {
+        font-size: 32px !important;
+        line-height: 48px !important;
+    }
+
+    /* --- merken --- */
+    .clients {
+        padding: var(--spacing-2xl) 0 !important;
+    }
+
+    .clients .container {
+        box-sizing: border-box;
+        width: 100% !important;
+        max-width: none !important;
+        margin: 0 !important;
+        padding-left: var(--tl-rand) !important;
+    }
+
+    .clients .client-logo-img {
+        height: 48px !important;
+    }
+
+    .clients .clients-title {
+        font-size: var(--tl-tekst) !important;
+    }
+
+    /* --- contact --- */
     .contact {
-        padding-top: calc(var(--spacing-4xl) - var(--spacing-sm));
-        padding-bottom: calc(var(--ruimte-boven-tekst) - 28px - var(--spacing-sm)) !important;
+        padding-top: var(--spacing-2xl) !important;
+        padding-bottom: var(--tl-ruimte) !important;
+    }
+
+    .contact .container {
+        box-sizing: border-box;
+        width: 100% !important;
+        max-width: none !important;
+        padding-left: var(--tl-rand) !important;
+        padding-right: var(--tl-rand) !important;
     }
 
     .contact .contact-header {
-        margin-bottom: calc(var(--spacing-3xl) - var(--spacing-sm));
+        width: 100% !important;
+        max-width: none !important;
+        justify-content: space-between !important;
+        margin-bottom: var(--spacing-2xl) !important;
+    }
+
+    .contact .contact-description {
+        width: 42vw !important;
+        max-width: 480px !important;
+        margin: 0 !important;
     }
 
     .contact .contact-methods {
-        margin-bottom: calc(var(--spacing-2xl) - var(--spacing-sm));
+        gap: var(--spacing-sm) !important; /* zo passen de knoppen op 1024px op één rij */
+        margin-bottom: var(--spacing-xl) !important;
+    }
+
+    .contact .contact-btn {
+        height: 56px !important;
+        min-height: 56px !important;
+        padding: 0 var(--spacing-lg) !important;
+        font-size: var(--tl-tekst) !important;
+    }
+
+    .social-links {
+        gap: var(--spacing-lg) !important;
+    }
+
+    .social-icons-wrapper {
+        gap: var(--spacing-md) !important;
+    }
+
+    .social-text {
+        font-size: var(--tl-tekst) !important;
+    }
+
+    .social-icons-wrapper .social-link {
+        width: 56px !important;
+        min-width: 56px !important;
+        height: 56px !important;
+        min-height: 56px !important;
+    }
+
+    .social-icons-wrapper .social-link .social-icon {
+        width: 28px !important;
+        height: 28px !important;
+    }
+
+    /* --- footer --- */
+    .footer {
+        padding-bottom: var(--spacing-2xl) !important;
+    }
+
+    .footer p {
+        font-size: 18px !important;
+        line-height: var(--tl-regel) !important;
+    }
+}
+
+/* iPad Pro: het beeld staat daar verder omlaag, net als op desktop */
+@media (min-width: 1200px) and (max-width: 1399px) and (orientation: landscape) and (pointer: coarse) {
+    .hero {
+        --hero-verschuiving: 160px;
     }
 }
