@@ -4800,6 +4800,50 @@ body:not(.pagina-tekst) .footer {
 }
 
 /* =========================================================
+   LABEL BOVEN TITELS ("service", "project"): zelfde stijl als
+   "blijf op de hoogte" (.social-text)
+   ========================================================= */
+.titel-label {
+    margin: 0 0 var(--spacing-sm);
+    font-family: var(--font-sans);
+    font-size: 24px !important;
+    font-weight: 600;
+    line-height: 32px !important;
+    text-align: left;
+    text-transform: uppercase;
+    color: var(--color-primary);
+}
+
+.project-content .titel-label {
+    color: #ffffff; /* staat op de foto, ook in donkere weergave wit */
+}
+
+@media (max-width: 640px) {
+    .titel-label {
+        font-size: 20px !important;
+    }
+
+    .photo-service-content .titel-label {
+        margin-bottom: 0; /* dit blok heeft zelf al 16px tussen de onderdelen */
+    }
+}
+
+/* Staande tablets: label en titel staan boven de video. Iets van de
+   bovenrand af, en de titel zo groot dat ook vier regels erboven passen. */
+@media (min-width: 768px) and (max-width: 810px),
+       (min-width: 811px) and (max-width: 1399px) and (orientation: portrait) {
+    .projecten-carousel .project-content {
+        top: var(--spacing-xl) !important;
+    }
+
+    .projecten-carousel .project-content h3,
+    .projecten-carousel .project-content h3.project-title-1 {
+        font-size: 88px !important;
+        line-height: 96px !important;
+    }
+}
+
+/* =========================================================
    TABLET LIGGEND: alles in verhouding tot het scherm
    Een liggende iPad is 690-1000px hoog; de desktopmaten (secties van
    1080px, titels van 112px) zijn daar te groot. Hier staan alle maten
@@ -5077,7 +5121,8 @@ body:not(.pagina-tekst) .footer {
         gap: var(--spacing-md) !important;
     }
 
-    .social-text {
+    .social-text,
+    .titel-label {
         font-size: var(--tl-tekst) !important;
     }
 

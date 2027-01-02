@@ -498,8 +498,9 @@ document.addEventListener('DOMContentLoaded', function() {
             }
         });
 
-        // hoogste titel doorgeven: bepaalt op mobiel de hoogte van de carrousel
-        const hoogste = Math.max(...titles.map(title => title.offsetHeight));
+        // hoogste titel (met het label erboven) doorgeven: bepaalt op mobiel
+        // de hoogte van de carrousel
+        const hoogste = Math.max(...titles.map(title => title.offsetTop + title.offsetHeight));
         titles[0].closest('.projecten-carousel').style.setProperty('--titel-hoogte', hoogste + 'px');
     }
 
