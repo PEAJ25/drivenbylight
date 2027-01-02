@@ -2826,7 +2826,7 @@ a:hover::after {
     height: var(--menu-hoogte) !important;
     padding: 0 var(--menu-rand) !important;
     background-color: var(--color-white);
-    border-radius: 80px;
+    border-radius: 40px;
     box-shadow: none;
     transition: box-shadow 0.3s ease;
 }
@@ -4796,5 +4796,24 @@ body:not(.pagina-tekst) .footer {
     .photo-carousel-btn.next:not(:disabled):hover img {
         content: url("data:image/svg+xml,%3Csvg width='15' height='26' viewBox='0 0 15 26' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M-1.02856e-06 2.06947L10.4 12.8296L0.0557006 23.5899L1.98144 25.6001L14.3848 12.8296L1.9249 9.52833e-05L-1.02856e-06 2.06947Z' fill='%23001427'/%3E%3C/svg%3E");
         filter: none !important;
+    }
+}
+
+/* =========================================================
+   HERO, tablet liggend: minder hoog, zodat er meer van de pagina in beeld
+   komt. Alleen de onderkant valt weg: --hero-h (de gewone hoogte) bepaalt
+   nog steeds de grootte en plek van de video, dus de hoofden blijven op
+   hetzelfde punt onder het menu staan.
+   Tot 1199px altijd; daarboven alleen op aanraakschermen (iPad Pro), zodat
+   laptops hetzelfde blijven.
+   ========================================================= */
+@media (min-width: 811px) and (max-width: 1199px) and (orientation: landscape),
+       (min-width: 1200px) and (max-width: 1399px) and (orientation: landscape) and (pointer: coarse) {
+    .hero {
+        height: clamp(440px, 60vh, 600px) !important;
+    }
+
+    .hero-video {
+        top: calc(var(--hero-h) / 2 + var(--hero-verschuiving)) !important;
     }
 }
