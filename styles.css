@@ -4821,4 +4821,18 @@ body:not(.pagina-tekst) .footer {
     .scroll-indicator {
         height: 104px !important;
     }
+
+    /* contact: boven en onder elk blok 16px minder ruimte dan op desktop */
+    .contact {
+        padding-top: calc(var(--spacing-4xl) - var(--spacing-sm));
+        padding-bottom: calc(var(--ruimte-boven-tekst) - 28px - var(--spacing-sm)) !important;
+    }
+
+    .contact .contact-header {
+        margin-bottom: calc(var(--spacing-3xl) - var(--spacing-sm));
+    }
+
+    .contact .contact-methods {
+        margin-bottom: calc(var(--spacing-2xl) - var(--spacing-sm));
+    }
 }
