@@ -4816,4 +4816,9 @@ body:not(.pagina-tekst) .footer {
     .hero-video {
         top: calc(var(--hero-h) / 2 + var(--hero-verschuiving)) !important;
     }
+
+    /* grijze balk met de chevron: even hoog als op mobiel */
+    .scroll-indicator {
+        height: 104px !important;
+    }
 }
