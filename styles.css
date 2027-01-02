@@ -4933,7 +4933,6 @@ html.donker .services-header {
 @media (min-width: 811px) and (max-width: 1199px) and (orientation: landscape),
        (min-width: 1200px) and (max-width: 1399px) and (orientation: landscape) and (pointer: coarse) {
     :root {
-        --menu-hoogte: 80px;
         --tl-rand: calc(var(--menu-rand) * 2); /* alles links op één lijn met het logo */
         --tl-sectie: max(560px, min(72vh, 46vw)); /* secties met foto's; ook in een hoog venster niet te hoog */
         --tl-ruimte: 112px;       /* boven en onder tekstblokken */
