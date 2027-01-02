@@ -5002,7 +5002,7 @@ html.donker .services-header {
         max-width: none !important;
         margin: 0 !important;
         padding: 0 var(--tl-rand) !important;
-        justify-content: flex-start;
+        justify-content: center; /* samen in het midden, net als contact */
         gap: 40px !important; /* zelfde afstand tussen titel en tekst als op desktop */
     }
 
